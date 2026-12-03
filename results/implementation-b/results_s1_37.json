@@ -1,0 +1,54 @@
+[
+ {
+  "mod_31^1": {
+   "p": 31,
+   "e": 1,
+   "n_unknowns": 666,
+   "rows": 2072,
+   "rank_mod_p": 665,
+   "kernel_orders": [
+    31
+   ],
+   "rhs_mod_M": 0,
+   "all_coords_square": true,
+   "n_zero_mod_p": 21
+  },
+  "mod_43^1": {
+   "p": 43,
+   "e": 1,
+   "n_unknowns": 666,
+   "rows": 2072,
+   "rank_mod_p": 665,
+   "kernel_orders": [
+    43
+   ],
+   "rhs_mod_M": 0,
+   "all_coords_square": true,
+   "n_zero_mod_p": 15
+  },
+  "m": 37,
+  "v1": 1333,
+  "v2": 1407,
+  "V": 1875531,
+  "nY": 222,
+  "v1_factors": {
+   "31": 1,
+   "43": 1
+  },
+  "singer_satisfies_system": true,
+  "candidate_size_histogram": [
+   {
+    "1": 12,
+    "2": 210
+   }
+  ],
+  "nodes": 433,
+  "n_solutions": 2,
+  "distinct_solutions": 2,
+  "all_pds": true,
+  "all_singer_equivalent": true,
+  "singer_normal_form_found": true,
+  "expected_count_2^(omega-1)": 2,
+  "seconds": 21.39
+ }
+]

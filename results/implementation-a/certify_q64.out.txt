@@ -1,0 +1,28 @@
+
+==============================================================================
+CERTIFYING q = 8^2 = 64 (p0=2, r0=3) | V = 4,161 = 57 * 73 | v1 = 3 * 19
+==============================================================================
+  [GF(3) analysis] rank=8/9, corank=1, total affine solutions=3^1=3
+    kernel basis vector #0: [2, 2, 2, 1, 0, 1, 0, 1, 0]
+    affine t=(0,): z3=[1, 1, 1, 0, 1, 0, 1, 0, 1] | in_{0,1}=True | zeros=3(exp 3) | p0-inv=True
+    affine t=(1,): z3=[0, 0, 0, 1, 1, 1, 1, 1, 1] | in_{0,1}=True | zeros=3(exp 3) | p0-inv=True
+    affine t=(2,): z3=[2, 2, 2, 2, 1, 2, 1, 2, 1] | in_{0,1}=False | zeros=0(exp 3) | p0-inv=True
+  [GF(3) filter] Keeping ALL 2 affine solution(s) in {0,1}^9 (zero count & p0-invariance NOT needed to filter).
+  [Branch t=(0,)] Candidate counts: {1: 3, 2: 6} | Backtrack: 2 nodes -> 0 solutions
+  [Branch t=(1,)] Candidate counts: {1: 3, 2: 6} | Backtrack: 16 nodes -> 2 solutions
+  [STEP 5] ALL 2 solution(s) independently verified as genuine PDSs in Z_4,161 and 100% Singer PG(2,64)!
+  >>> RESULT q=64=8^2: UNIQUENESS CERTIFIED (Lin=0.0000s, BT=0.0021s, Nodes=18, Sols=2, Total=0.0341s) <<<
+
+==============================================================================
+CERTIFYING q = 7^2 = 49 (p0=7, r0=1) | V = 2,451 = 43 * 57 | v1 = 43
+==============================================================================
+  [Branch t=()] Candidate counts: {1: 7} | Backtrack: 8 nodes -> 1 solutions
+  [STEP 5] ALL 1 solution(s) independently verified as genuine PDSs in Z_2,451 and 100% Singer PG(2,49)!
+  >>> RESULT q=49=7^2: UNIQUENESS CERTIFIED (Lin=0.0000s, BT=0.0000s, Nodes=8, Sols=1, Total=0.0068s) <<<
+
+==============================================================================
+CERTIFYING q = 9^2 = 81 (p0=3, r0=2) | V = 6,643 = 73 * 91 | v1 = 73
+==============================================================================
+  [Branch t=()] Candidate counts: {1: 12} | Backtrack: 13 nodes -> 1 solutions
+  [STEP 5] ALL 1 solution(s) independently verified as genuine PDSs in Z_6,643 and 100% Singer PG(2,81)!
+  >>> RESULT q=81=9^2: UNIQUENESS CERTIFIED (Lin=0.0000s, BT=0.0015s, Nodes=13, Sols=1, Total=0.0344s) <<<

@@ -1,0 +1,566 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{fact}[theorem]{Fact}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{algorithm}[theorem]{Algorithm}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\Db}{\bar{D}}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\.\do\-\do\/}\makeatother
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+% Lean identifiers containing the subscript v_1
+\newcommand{\leanv}[2]{\lean{#1}\textsubscript{\texttt{1}}\lean{#2}}
+
+\title{Uniqueness of cyclic projective planes of order $m^2$ for seventeen new values of $m$\thanks{This work was carried out with AI assistance. We worked iteratively with an AI agent powered by Gemini~4 (Google) to produce the methods and Lean formalization. The manuscript was written with assistance from Claude 5 (Anthropic) through Claude Science.}}
+\author{Shreyan Hande}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every cyclic projective plane of order $m^2$ is Desarguesian for every prime power $m\le 37$ and for $m\in\{49,\allowbreak 64,\allowbreak 81,\allowbreak 121,\allowbreak 125,\allowbreak 128,\allowbreak 169,\allowbreak 256,\allowbreak 289\}$; equivalently, every cyclic planar difference set of each of these orders is equivalent to a Singer difference set. Seventeen of these orders are new: $289$, $361$, $529$, $625$, $729$, $841$, $961$, $1369$, $2401$, $4096$, $6561$, $14641$, $15625$, $16384$, $28561$, $65536$ and $83521$. The remaining cases $m\le 16$ and $m=32$ are due to Hall, Bruck, Law and Wong, and Huang and Schmidt. The proof starts from Bruck's description of a cyclic plane of order $m^2$ through its Baer subplane and from the classification of cyclic planes of order $m$. The first new ingredient is a \emph{second-moment identity}: because the function describing the plane is even, applying $x\mapsto x^2$ to the fibers of the difference equation cancels all cross terms and produces linear equations, over $\Z/p^e\Z$ for each prime power $p^e\,\|\,m^2-m+1$, in the unknown squared coordinates. In every case considered the solution module is free of rank one, which pins the squared coordinates down up to an explicit finite symmetry. The second ingredient is a \emph{sign-rigidity theorem}, proved with character sums and cyclotomic integrality: if $m^2-m+1$ is a prime or a product of two distinct primes, two such planes with the same Baer subplane and the same squared coordinates differ by a dilation. Where it applies, the classification follows from a rank computation alone; in the remaining cases an exhaustive search with at most a few thousand nodes completes it. Because some of the base cases are themselves proved here, the method can be applied twice in succession, as for $83521=17^4$. We also point out and repair a small gap in the proof of a normalization lemma of Huang and Schmidt, which does not affect their results. The computations were carried out by independent implementations, and the reduction lemmas and the sign-rigidity theorem have been formalized in Lean~4 with Mathlib.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{Main result}
+
+A finite projective plane of order $n$ is \emph{cyclic} if it admits a cyclic group of collineations acting regularly on its $n^2+n+1$ points. Singer~\cite{Singer1938} showed that every Desarguesian plane $\PG(2,q)$ is cyclic: multiplication by a primitive element of $\F_{q^3}$ induces such a collineation. Cyclic planes correspond to \emph{cyclic planar difference sets}: $(n+1)$-subsets $D$ of $\Z_v$, $v=n^2+n+1$, such that every non-zero residue is a difference of two elements of $D$ in exactly one way. Singer remarked that any two cyclic planar difference sets of the same order seem to be equivalent~\cite{Singer1938}. Combined with the prime power conjecture, this leads to the conjecture that every finite cyclic projective plane is Desarguesian~\cite[Conjecture~1]{HuangSchmidt2009}; see \cite[Section~1]{HuangSchmidt2009} for its history and attribution. The conjecture is the conjunction of two statements:
+\begin{enumerate}[label=(\roman*)]
+\item every cyclic projective plane has prime power order;
+\item for each prime power $q$, all cyclic projective planes of order $q$ are isomorphic (hence isomorphic to $\PG(2,q)$).
+\end{enumerate}
+Statement (i) has been verified for all orders below $2\cdot 10^6$ by Gordon~\cite{Gordon1994} and up to $2\cdot 10^9$ by Baumert and Gordon~\cite{BaumertGordon2004}. Statement (ii) is known only for small orders. As summarized in~\cite{HuangSchmidt2009}, Hall~\cite{Hall1956} proved (ii) by computer for the orders $2,3,4,5,7,8,9,11,13,16,25,27,32$, and Bruck~\cite{Bruck1960} proved it for the orders $49$, $64$ and $81$ by studying planes of square order through their Baer subplanes. Law and Wong extended Bruck's method to the orders $121$ and $256$~\cite{LawWong2008}; see also \cite{ChanLawWong2011}. Huang and Schmidt~\cite{HuangSchmidt2009} proved (ii) for all orders $n\le 37$ and for $n\in\{121,125,128,169,256,1024\}$; the same results appear in Huang's thesis~\cite[Theorems~58 and~67]{Huang2010}. In particular, (ii) was known for the square orders $m^2$ with $m\le 16$ or $m=32$, and it has not been established for any larger square order.
+
+\begin{theorem}\label{thm:main}
+Let $m$ be a prime power with $m\le 37$, or let $m\in\{49,\allowbreak 64,\allowbreak 81,\allowbreak 121,\allowbreak 125,\allowbreak 128,\allowbreak 169,\allowbreak 256,\allowbreak 289\}$. Then every cyclic projective plane of order $m^2$ is Desarguesian. Equivalently, every cyclic planar difference set of order $m^2$ is equivalent to a Singer difference set.
+\end{theorem}
+
+The new cases are $m\in\{17,\allowbreak 19,\allowbreak 23,\allowbreak 25,\allowbreak 27,\allowbreak 29,\allowbreak 31,\allowbreak 37\}$ and $m\in\{49,\allowbreak 64,\allowbreak 81,\allowbreak 121,\allowbreak 125,\allowbreak 128,\allowbreak 169,\allowbreak 256,\allowbreak 289\}$, i.e.\ the seventeen orders
+\[
+\begin{gathered}
+289,\quad 361,\quad 529,\quad 625,\quad 729,\quad 841,\quad 961,\quad 1369,\\
+2401,\quad 4096,\quad 6561,\quad 14641,\quad 15625,\\
+16384,\quad 28561,\quad 65536,\quad 83521 .
+\end{gathered}
+\]
+The proof is computer-assisted. Our computations also re-verify the known cases $5\le m\le 16$ and $m=32$ (the case $m=5$, order $25$, is also due to Hall); the cases $m\in\{2,3,4\}$ (orders $4$, $9$, $16$) are covered by Hall's results~\cite{Hall1956}. For the values $m\ge 49$ the method needs the planes of order $m$ to be classified. This is due to Bruck for $m\in\{49,64,81\}$ and to Huang and Schmidt for $m\in\{125,128\}$; for $m\in\{121,169,256,289\}$ we use the case $m\le 37$ of Theorem~\ref{thm:main} itself, with $m=11,13,16,17$. (For $121$, $169$ and $256$ this classification was also known before~\cite{LawWong2008,HuangSchmidt2009}.) In particular, the order $83521=17^4$ is reached by applying the method twice: first from order $17$ to order $289$, then from $289$ to $83521$.
+
+\subsection{Outline of the proof}
+
+Let $m=p_0^{r_0}$ be a prime power, $q=m^2$, $v_1=m^2-m+1$, $v_2=m^2+m+1$ and $V=q^2+q+1=v_1v_2$. Since $\gcd(v_1,v_2)=1$ we may work in $\Z_{v_1}\times\Z_{v_2}$. By Hall's multiplier theorem~\cite{Hall1947,McFarlandRice1978} we may assume that a cyclic planar difference set $D$ of order $m^2$ is fixed by multiplication by $p_0$, hence by $m$. Bruck~\cite{Bruck1960} showed that such a $D$ meets the subgroup $\{0\}\times\Z_{v_2}$ in a planar difference set $\Db$ of order $m$ (a Baer subplane) and meets every other coset $\{x\}\times\Z_{v_2}$ in exactly one point $(x,f(x))$. The function $f$ is even, $f(-x)=f(x)$, and it is a two-to-one map onto an explicit set $K(\Db)$ determined by $\Db$ alone. Using the classification of cyclic planes of order $m$, $\Db$ may be fixed once and for all. The problem is then to determine all functions $f$.
+
+The planar condition is quadratic in the unknown preimages. Our first observation (Theorem~\ref{thm:master}) is that the second moment linearizes it. Write the condition in the group ring of $\Z_{v_1}$, coefficient by coefficient in the $\Z_{v_2}$ direction, and apply the additive functional $\sum c_x[x]\mapsto \sum c_x x^2 \bmod M$ for a divisor $M$ of $v_1$. Each fiber of $D$ over a point of $\Z_{v_2}$ is $\{0\}$, $\emptyset$ or a pair $\{x,-x\}$, so it has vanishing first moment and the cross terms cancel. What remains is a system of \emph{linear} equations for the unknowns $z(y)=x(y)^2\bmod M$, where $f^{-1}(y)=\{\pm x(y)\}$, whose coefficients depend only on $\Db$. For every prime power $p^e\,\|\,v_1$ with $p>3$ the system is homogeneous, and in all cases we computed, its solution module is free of rank one. A dilation of the first coordinate, which preserves all normalizations, then fixes $z$ modulo every such $p^e$; modulo $3$ the system is inhomogeneous and in all cases but one ($m=8$) determines $z$ outright.
+
+Knowing $x(y)^2$ modulo $v_1$ leaves only a choice of sign of $x(y)$ modulo each prime power dividing $v_1$. Our second observation (Theorem~\ref{thm:rigid}) is that these signs are forced when $v_1$ is a prime or a product of two distinct primes: two planes with the same Baer subplane and the same squared coordinates then differ by a dilation. The proof compares the character values of the two difference sets, uses the norm condition $|\widehat D(\chi)|^2=m^2$ together with a non-vanishing statement that follows from cyclotomic integrality, and spreads the resulting equality over all characters with the Galois group of $\Q(\zeta_V)$. In these cases the classification follows from a rank computation alone (Corollary~\ref{cor:searchfree}). In the remaining cases we run an exhaustive search over the sign choices, with the planar condition as the only acceptance test; for $m\le 37$ it has between $6$ and $533$ nodes. Every set it finds is equivalent to the Singer difference set.
+
+\subsection{Comparison with the method of Huang and Schmidt}
+
+Our setting is that of Huang and Schmidt~\cite[Section~3]{HuangSchmidt2009}, whose Algorithm~18 searches over assignments of $p_0$-cycles of $\Z_{v_1}$ to cycles of $K(\Db)$. Their equivalence reductions (Propositions~16 and~17 of~\cite{HuangSchmidt2009}) are formulated for $v_1$ prime or three times a prime. The second-moment equations replace the combinatorial matching by linear algebra and impose no condition on the factorization of $v_1$; among the new cases, $v_1$ is $3\cdot 7\cdot 13$, $7^3$, $3\cdot 13^2$, $19\cdot 37$, $7^2\cdot 19$ and $31\cdot 43$ for $m=17,19,23,27,31,37$, and $13\cdot 181$, $37\cdot 109$, $13\cdot 1117$ and $97\cdot 673$ for $m=49,64,121,256$. We also note (Remark~\ref{rem:hs12}) that the proof of the normalization lemma~\cite[Lemma~12]{HuangSchmidt2009} overlooks a translation of order three when $p_0\equiv 1\pmod 3$; the statement is correct, the repair is one line, and the results of~\cite{HuangSchmidt2009} are unaffected.
+
+\subsection{Checking the computations}
+
+For $m\le 37$ the computational part was carried out by two implementations written independently of each other, which agree on every intermediate invariant we compared and on the final classification. The larger orders were treated by a third implementation, and the first two were also run for $m=49$, $64$ and $81$, with the same results (Section~\ref{sec:comp}). As a positive control, the Singer difference set of each order, brought into normal form by the reductions of Sections~\ref{sec:bruck}--\ref{sec:search}, satisfies the computed equations and, wherever the search was run, is recovered by it. The reduction lemmas of Sections~\ref{sec:prelim}--\ref{sec:search}, including Hall's multiplier theorem for cyclic planar difference sets, Bruck's decomposition, the second-moment identity and the normalization, as well as the sign-rigidity theorem of Section~\ref{sec:rigid}, have been formalized in Lean~4 with Mathlib (Section~\ref{sec:lean}); the per-order computations and the classical inputs (Facts~\ref{fact:prop5}, \ref{fact:base} and~\ref{fact:bruck}) are not part of the formalization. All code, data and Lean files are available at \url{https://github.com/square-order-planes/cyclic-planes-square-orders}.
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} collects definitions and the external results we use. Section~\ref{sec:bruck} recalls Bruck's decomposition and proves the normalization lemma. Section~\ref{sec:moment} derives the second-moment equations. Section~\ref{sec:search} normalizes the solutions and reduces the classification to an exhaustive search (Theorem~\ref{thm:criterion}). Section~\ref{sec:rigid} proves the sign-rigidity theorem and the resulting search-free criterion (Corollary~\ref{cor:searchfree}). Section~\ref{sec:comp} reports the computations and completes the proof of Theorem~\ref{thm:main}. Section~\ref{sec:lean} describes the Lean formalization, and Section~\ref{sec:remarks} lists open questions.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Planar difference sets}
+
+Let $G$ be a cyclic group of order $n^2+n+1$, written additively. A \emph{planar difference set of order $n$} in $G$ is an $(n+1)$-subset $D\subseteq G$ such that every $g\in G\setminus\{0\}$ has exactly one representation $g=d_1-d_2$ with $d_1,d_2\in D$. Identifying subsets with elements of the integral group ring $\Z[G]$ and writing $A^{(t)}=\sum_{a\in A}[ta]$, this is equivalent to
+\begin{equation}\label{eq:pds}
+DD^{(-1)} = n[0] + G \qquad\text{in } \Z[G]
+\end{equation}
+\cite[Result~2]{HuangSchmidt2009}. The translates of $D$ are the lines of a cyclic projective plane of order $n$ on the point set $G$, and every cyclic projective plane arises in this way. Two planar difference sets $D,E\subseteq\Z_v$ are \emph{equivalent} if $E=D^{(r)}+h$ for some $r\in\Z_v^\ast$ and $h\in\Z_v$; equivalent difference sets give isomorphic planes. For a prime power $q$, a \emph{Singer difference set} is $\{i\in\Z_v : \omega^i\in W\}$, where $\omega$ generates $\F_{q^3}^\ast$ modulo $\F_q^\ast$ and $W\subset\F_{q^3}$ is a two-dimensional $\F_q$-subspace; it generates $\PG(2,q)$.
+
+\begin{fact}[{\cite[Proposition~5]{HuangSchmidt2009}, \cite{Jungnickel2008}}]\label{fact:prop5}
+Let $q$ be a prime power and $D$ a cyclic planar difference set of order $q$. The plane generated by $D$ is Desarguesian if and only if $D$ is equivalent to a Singer difference set.
+\end{fact}
+
+Only the direction ``Desarguesian $\Rightarrow$ Singer'' is non-trivial. Huang and Schmidt prove it via a theorem of Ellers and Karzel~\cite{EllersKarzel1964} and the conjugacy of Singer cycles in $\mathrm{PGL}(3,q)$; it also follows from Jungnickel's theorem that two cyclic planes are isomorphic if and only if their difference sets are equivalent~\cite{Jungnickel2008}.
+
+\begin{fact}[Hall's multiplier theorem and fixed translates; {\cite{Hall1947,McFarlandRice1978}, \cite[Result~4]{HuangSchmidt2009}}]\label{fact:mult}
+Let $D$ be a cyclic planar difference set of order $n$. Every prime divisor $p$ of $n$ is a multiplier of $D$, i.e.\ $D^{(p)}$ is a translate of $D$, and $D$ has a translate $D'$ with $D'^{(p)}=D'$ for every prime $p\mid n$.
+\end{fact}
+
+\begin{fact}[{\cite[Theorem~28]{HuangSchmidt2009}}]\label{fact:base}
+Every cyclic projective plane of order $n\le 37$ or $n\in\{125,128\}$ is Desarguesian.
+\end{fact}
+
+\begin{fact}[Bruck~\cite{Bruck1960}; see {\cite[Section~1]{HuangSchmidt2009}}]\label{fact:bruck}
+Every cyclic projective plane of order $49$, $64$ or $81$ is Desarguesian.
+\end{fact}
+
+Facts~\ref{fact:base} and~\ref{fact:bruck} are the only inputs of our proof that concern the planes of order $m$; for $m\in\{121,169,256,289\}$ we use Theorem~\ref{thm:main} for $m=11,13,16,17$ instead. By Fact~\ref{fact:prop5}, in each case every cyclic planar difference set of order $m$ is equivalent to a Singer difference set. Fact~\ref{fact:base} is itself computer-assisted.
+
+\subsection{Notation for square orders}
+
+Throughout, $m=p_0^{r_0}$ is a prime power, $q=m^2$, and
+\[
+v_1=m^2-m+1,\qquad v_2=m^2+m+1,\qquad V=q^2+q+1=v_1v_2 .
+\]
+
+\begin{lemma}\label{lem:arith}
+\begin{enumerate}[label=(\alph*)]
+\item $v_1$ and $v_2$ are odd and coprime, so $\Z_V\cong\Z_{v_1}\times\Z_{v_2}$ via $z\mapsto(z\bmod v_1,\,z\bmod v_2)$.
+\item $m^3\equiv -1\pmod{v_1}$ and $m^3\equiv 1\pmod{v_2}$.
+\item $\gcd(m,v_1)=\gcd(m-1,v_1)=1$, $\gcd(m+1,v_1)=\gcd(m+1,3)$ and $\gcd(m-1,v_2)=\gcd(m-1,3)$.
+\item $3\mid v_1$ if and only if $m\equiv 2\pmod 3$; in that case $v_1\equiv 3\pmod 9$ and $v_1/3\equiv 1\pmod 3$.
+\item For every $M\mid v_1$, $w=m^2$ satisfies $w^2+w+1\equiv 0\pmod M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $v_1=m(m-1)+1$ is odd, and $v_2-v_1=2m$ with $\gcd(v_1,2m)=1$. (b) $m^3+1=(m+1)v_1$ and $m^3-1=(m-1)v_2$. (c) follows from $v_1=m(m-1)+1=(m+1)(m-2)+3$ and $v_2=(m-1)(m+2)+3$. (d) If $m=3k+2$ then $v_1=9k^2+9k+3$; if $m\not\equiv 2\pmod 3$ then $v_1\equiv 1\pmod 3$. (e) $w^2+w+1=v_1v_2$.
+\end{proof}
+
+We write elements of $\Z_V$ as pairs $(x,y)\in\Z_{v_1}\times\Z_{v_2}$, so that multiplication by an integer $k$ acts as $(x,y)\mapsto(kx,ky)$. In particular $m^3$ acts as $(x,y)\mapsto(-x,y)$.
+
+\section{Bruck's decomposition of planes of square order}\label{sec:bruck}
+
+Let $D\subseteq\Z_{v_1}\times\Z_{v_2}$ be a planar difference set of order $m^2$ with $D^{(m)}=D$. Put $\Db=\{y\in\Z_{v_2}: (0,y)\in D\}$, and for $S\subseteq\Z_{v_2}$ let
+\[
+K(S)=\{y\in\Z_{v_2} : 2y\ne a+b \text{ for all } a,b\in S\}.
+\]
+
+The following is due to Bruck~\cite{Bruck1960}; parts (a)--(e) are \cite[Results~6--10]{HuangSchmidt2009} and part (f) is \cite[Lemma~14]{HuangSchmidt2009}.
+
+\begin{theorem}[Bruck~\cite{Bruck1960}]\label{thm:bruck}
+\begin{enumerate}[label=(\alph*)]
+\item $\Db$ is a planar difference set of order $m$ in $\Z_{v_2}$.
+\item For every $x\in\Z_{v_1}\setminus\{0\}$ there is a unique $f(x)\in\Z_{v_2}$ with $(x,f(x))\in D$. Hence $D=(\{0\}\times\Db)\cup\{(x,f(x)) : x\ne 0\}$.
+\item If $\gcd(k,V)=1$ and $D^{(k)}=D$, then $f(kx)=kf(x)$ for all $x\ne 0$. In particular $f(mx)=mf(x)$ and, taking $k=m^3$, $f(-x)=f(x)$.
+\item Let $E\subseteq\Z_{v_2}$ be a planar difference set of order $m$ and $g:\Z_{v_1}\setminus\{0\}\to\Z_{v_2}$ an even function. Then $(\{0\}\times E)\cup\{(x,g(x))\}$ is a planar difference set if and only if, for every $d_1\ne 0$, the $v_2$ elements
+\[
+g(d_1)-a,\quad a-g(d_1)\quad(a\in E),\qquad g(u+d_1)-g(u)\quad(u\ne 0,-d_1)
+\]
+are pairwise distinct.
+\item The image of $f$ is $K(\Db)$, $|K(\Db)|=(v_1-1)/2$, and $f(x)=f(x')$ if and only if $x'=\pm x$.
+\item If $m\equiv 2\pmod 3$, then $f(v_1/3)=f(-v_1/3)=0$, and $0\in K(\Db)$.
+\end{enumerate}
+\end{theorem}
+
+Huang and Schmidt state (c) for $D^{(p_0)}=D$; the argument only uses $D^{(k)}=D$, and evenness only needs $D^{(m)}=D$. All parts are formalized in Lean (Section~\ref{sec:lean}).
+
+\begin{lemma}[Fixing the Baer subplane]\label{lem:pin}
+Let $m=p_0^{r_0}$ be a prime power such that every cyclic planar difference set of order $m$ is equivalent to a Singer difference set, and let $D_0\subseteq\Z_{v_2}$ be a Singer difference set of order $m$ with $D_0^{(p_0)}=D_0$. Then every cyclic planar difference set $F$ of order $m^2$ is equivalent to a planar difference set $D\subseteq\Z_{v_1}\times\Z_{v_2}$ with $D^{(p_0)}=D$ and $\Db=D_0$.
+\end{lemma}
+
+\begin{proof}
+By Fact~\ref{fact:mult}, $F$ is equivalent to some $F_1$ with $F_1^{(p_0)}=F_1$, hence $F_1^{(m)}=F_1$. By Theorem~\ref{thm:bruck}(a), $\bar F_1$ is a planar difference set of order $m$, and $\bar F_1^{(p_0)}=\bar F_1$. By hypothesis there are $r\in\Z_{v_2}^\ast$ and $g\in\Z_{v_2}$ with $\bar F_1^{(r)}+g=D_0$. Applying $p_0$ gives $\bar F_1^{(r)}+p_0g=D_0$, so $D_0+(p_0-1)g=D_0$. A planar difference set with $|D_0|\ge 3$ has no non-zero period (if $D_0+h=D_0$ with $h\ne 0$ then $h=(d+h)-d$ for every $d\in D_0$), hence $p_0g=g$. Choose $R\in\Z_V^\ast$ with $R\equiv 1\pmod{v_1}$ and $R\equiv r\pmod{v_2}$, and put $D=F_1^{(R)}+(0,g)$. Then $D$ is equivalent to $F$, $D^{(p_0)}=F_1^{(R)}+(0,p_0g)=D$, and $\Db=\bar F_1^{(r)}+g=D_0$.
+\end{proof}
+
+\begin{remark}[On the proof of {\cite[Lemma~12]{HuangSchmidt2009}}]\label{rem:hs12}
+Lemma~12 of~\cite{HuangSchmidt2009} is Lemma~\ref{lem:pin} for $m\le 16$ or $m=32$. In its proof it is concluded from $F_1^{(p)}=F_1$ and $D_q^{(p)}=D_q$ that the translating element $g$ is trivial, and $D=F_1^{(r)}$ is taken. As above, one only obtains $(p_0-1)g=0$. If $p_0\equiv 1\pmod 3$ then $m\equiv 1\pmod 3$ and $3\mid\gcd(p_0-1,v_2)$, so $g$ may have order $3$. This does occur. For $m=7$ ($v_2=57$) the three $7$-fixed translates of a Singer difference set of order $49$ have Baer parts that are mapped onto a fixed $7$-fixed $D_0$ only by pairs $(r,g)$ with $g=19$, $g=0$ and $g=38$, respectively; for $m=13$ ($v_2=183$) the corresponding values are $g=122$, $0$, $61$. (These values are computed by \lean{computations/implementation-b/hs_lemma12_check.py}.) Thus for two of the three admissible choices of $F_1$ the set $F_1^{(r)}$ does not satisfy the required normalization for any $r$. Translating by $(0,g)$ as in the proof above repairs the argument; the statement of~\cite[Lemma~12]{HuangSchmidt2009}, and therefore the results of~\cite{HuangSchmidt2009}, are unaffected. The same step occurs in the proof of the corresponding Lemma~51 of Huang's thesis~\cite{Huang2010}, and the same repair applies.
+\end{remark}
+
+From now on we fix $D_0$ as in Lemma~\ref{lem:pin}, put $K=K(D_0)$, and consider planar difference sets $D$ of order $m^2$ with $D^{(m)}=D$ and $\Db=D_0$; we write $f=f_D$.
+
+\begin{lemma}[Orbit sizes]\label{lem:orbits}
+\begin{enumerate}[label=(\alph*)]
+\item The group $\langle m\rangle\le\Z_{v_1}^\ast$ has order $6$ and contains $-1$. Its orbits on $\Z_{v_1}\setminus\{0\}$ have size $6$, except that for $m\equiv 2\pmod 3$ the set $\{\pm v_1/3\}$ is an orbit of size $2$.
+\item Every orbit of $y\mapsto my$ on $K\setminus\{0\}$ has size $3$, and $0\in K$ if and only if $m\equiv 2\pmod 3$.
+\item Consequently $f$ induces a bijection between the $\langle m\rangle$-orbits of size $6$ in $\Z_{v_1}$ and the $n_Y=\lfloor (v_1-1)/6\rfloor$ orbits of $y\mapsto my$ on $K\setminus\{0\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:arith}(b), $m^3=-1$ in $\Z_{v_1}$. For $x\ne 0$, $m^3x=x$ is impossible since $v_1$ is odd, $mx=x$ is impossible since $\gcd(m-1,v_1)=1$, and $m^2x=x$ holds if and only if $\gcd(m+1,3)\,x=0$, i.e.\ (by Lemma~\ref{lem:arith}(c),(d)) $m\equiv 2\pmod 3$ and $x=\pm v_1/3$; then $mx=-x$.
+(b) Since $m^3=1$ in $\Z_{v_2}$, orbits have size $1$ or $3$, and the fixed points are the solutions of $(m-1)y=0$. If $m\not\equiv 1\pmod 3$ the only fixed point is $0$; it lies in $D_0$ when $m\equiv 0\pmod 3$ (as $|D_0|=m+1\equiv 1\pmod 3$ and $D_0$ is a union of orbits), and it lies in $K$ when $m\equiv 2\pmod 3$ by Theorem~\ref{thm:bruck}(f). If $m\equiv 1\pmod 3$ the fixed points are $0,\pm v_2/3$; since $|D_0|\equiv 2\pmod 3$, $D_0$ contains exactly two of them, say $a,b$, and the third $c$ satisfies $2c=-c=a+b$, so $c\notin K$; as $D_0\cap K=\emptyset$, no fixed point lies in $K$.
+(c) follows from (a), (b), Theorem~\ref{thm:bruck}(c),(e),(f).
+\end{proof}
+
+Part~(c) is the analogue, for the group $\langle m\rangle$, of~\cite[Lemma~13]{HuangSchmidt2009}, which concerns the orbits of multiplication by $p$.
+
+\section{Linear equations for the squared coordinates}\label{sec:moment}
+
+For $y\in\Z_{v_2}$ let $A_y=\{x\in\Z_{v_1} : (x,y)\in D\}$ be the fiber of $D$ over $y$. By Theorem~\ref{thm:bruck},
+\[
+A_y=\begin{cases}\{0\} & y\in D_0,\\ \{x,-x\},\ f(x)=y & y\in K,\\ \emptyset & \text{otherwise,}\end{cases}
+\qquad
+T(y):=|A_y|=\mathbf 1_{D_0}(y)+2\,\mathbf 1_{K}(y).
+\]
+The weight $T$ depends only on $D_0$, and $T(my)=T(y)$. Let $M$ be a positive divisor of $v_1$ and $\pi_M:\Z_{v_1}\to\Z/M\Z$ the reduction map. For $y\in K$ put $z_M(y)=\pi_M(x)^2$ where $f(x)=y$; this is well defined by Theorem~\ref{thm:bruck}(e). Put $z_M(y)=0$ for $y\notin K$.
+
+\begin{theorem}[Second-moment identity]\label{thm:master}
+For every $d\in\Z_{v_2}\setminus\{0\}$,
+\begin{equation}\label{eq:master}
+2\sum_{y\in K} z_M(y)\,\bigl(T(y+d)+T(y-d)\bigr) \;=\; \sum_{r=0}^{v_1-1} r^2 \;=\; \frac{(v_1-1)v_1(2v_1-1)}{6}\qquad\text{in } \Z/M\Z .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $D=\sum_{y}A_y[y]$ with $A_y\in\Z[\Z_{v_1}]$. Comparing the coefficients of $[d]\in\Z[\Z_{v_2}]$ in~\eqref{eq:pds} for $d\ne 0$ gives
+\begin{equation}\label{eq:slice}
+\sum_{y\in\Z_{v_2}} A_y A_{y-d}^{(-1)}=\sum_{r\in\Z_{v_1}}[r]\qquad\text{in }\Z[\Z_{v_1}].
+\end{equation}
+Apply the additive map $\Phi:\Z[\Z_{v_1}]\to\Z/M\Z$, $\sum c_x[x]\mapsto\sum c_x\pi_M(x)^2$. Since $\pi_M$ is a ring homomorphism, for finite $A,B\subseteq\Z_{v_1}$
+\[
+\Phi(AB^{(-1)})=\sum_{a\in A,\,b\in B}\bigl(\pi_M(a)-\pi_M(b)\bigr)^2=|B|\,s_2(A)-2\,s_1(A)\,s_1(B)+|A|\,s_2(B),
+\]
+where $s_j(A)=\sum_{a\in A}\pi_M(a)^j$. Every fiber has $s_1(A_y)=0$, because it is $\{0\}$, $\emptyset$ or $\{x,-x\}$; so the cross terms vanish. Moreover $s_2(A_y)=2z_M(y)$ for all $y$. Hence the image of the left side of~\eqref{eq:slice} is $\sum_y\bigl(T(y-d)\,2z_M(y)+T(y)\,2z_M(y-d)\bigr)$, which equals the left side of~\eqref{eq:master} after substituting $y\mapsto y+d$ in the second sum. The image of the right side is $\sum_{r=0}^{v_1-1}r^2$.
+\end{proof}
+
+In addition, Theorem~\ref{thm:bruck}(c) gives the equivariance
+\begin{equation}\label{eq:equiv}
+z_M(my)=m^2\,z_M(y)\qquad(y\in K).
+\end{equation}
+
+\begin{corollary}\label{cor:hom}
+Let $p>3$ be a prime with $p^e\,\|\,v_1$, and write $z=z_{p^e}$. For every $d\ne 0$,
+\begin{equation}\label{eq:hom}
+\sum_{y\in K\setminus\{0\}} z(y)\,\bigl(T(y+d)+T(y-d)\bigr)=0\qquad\text{in }\Z/p^e\Z .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Since $p>3$, the right side of~\eqref{eq:master} has $p$-adic valuation $v_p(v_1)=e$, and $2$ is invertible. If $m\equiv 2\pmod 3$ then $0\in K$, $f(\pm v_1/3)=0$, and $z(0)=\pi_{p^e}(v_1/3)^2=0$ because $p^e\mid v_1/3$.
+\end{proof}
+
+\begin{corollary}\label{cor:three}
+Let $m\equiv 2\pmod 3$ and $z=z_3$. For every $d\ne 0$,
+\begin{equation}\label{eq:three}
+\sum_{y\in K\setminus\{0\}} z(y)\,\bigl(T(y+d)+T(y-d)\bigr)=1-T(d)-T(-d)\qquad\text{in }\F_3 .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:arith}(d), $v_1/3\equiv 1$, $v_1-1\equiv 2$ and $2v_1-1\equiv 2\pmod 3$, so the right side of~\eqref{eq:master} is $\frac{v_1}{3}\cdot\frac{v_1-1}{2}\cdot(2v_1-1)\equiv 1\cdot 1\cdot 2=2$. Dividing by $2$ and moving the term $y=0$, where $z(0)=\pi_3(v_1/3)^2=1$, to the right gives~\eqref{eq:three}.
+\end{proof}
+
+\begin{remark}[Reduction to orbit representatives]\label{rem:orbitform}
+Choose representatives $y_1,\dots,y_{n_Y}$ of the orbits of $y\mapsto my$ on $K\setminus\{0\}$. By~\eqref{eq:equiv}, $z(m^ky_i)=w^kz(y_i)$ with $w=m^2$, and~\eqref{eq:hom} becomes $\sum_i\bigl(c_0+wc_1+w^2c_2\bigr)z(y_i)=0$, where $c_k=T(m^ky_i+d)+T(m^ky_i-d)$. Replacing $d$ by $-d$ leaves the row unchanged, replacing $d$ by $md$ multiplies it by the unit $w$, and rows with $md=d$ vanish identically because $1+w+w^2=0$ (Lemma~\ref{lem:arith}(e)). So one row per orbit of $\langle -1,m\rangle$ on $\Z_{v_2}\setminus\{0\}$ suffices; this gives an $\lfloor(v_2-1)/6\rfloor\times n_Y$ matrix. For~\eqref{eq:three} one uses $w\equiv 1\pmod 3$ in the same way.
+\end{remark}
+
+\section{Normalization and exhaustive search}\label{sec:search}
+
+For $p>3$ with $p^e\,\|\,v_1$ let $L_{p^e}\subseteq(\Z/p^e\Z)^{K\setminus\{0\}}$ be the module of solutions of~\eqref{eq:hom} for all $d\ne 0$ together with~\eqref{eq:equiv}. If $m\equiv 2\pmod 3$, let $Z_3\subseteq\F_3^{K\setminus\{0\}}$ be the affine space of solutions of~\eqref{eq:three} and~\eqref{eq:equiv}. Both depend only on $m$ and $D_0$, and Corollaries~\ref{cor:hom} and~\ref{cor:three} say that $z_{p^e}\in L_{p^e}$ and $z_3\in Z_3$ for every $D$ under consideration. The structure of $L_{p^e}$ can be read off from a Smith normal form of the coefficient matrix over the local ring $\Z/p^e\Z$: there are invertible $P,Q$ with $PAQ=\mathrm{diag}(p^{a_1},\dots,p^{a_N})$, $0\le a_i\le e$, and $L_{p^e}=Q\cdot\{u : p^{a_i}u_i=0\}$. In particular $L_{p^e}$ is free of rank one if and only if exactly one $a_i$ equals $e$ and all others vanish.
+
+\begin{proposition}[Fixing the squared coordinates]\label{prop:norm}
+Suppose that for every prime $p>3$ with $p^e\,\|\,v_1$ the module $L_{p^e}$ is free of rank one, generated by $v_p$ with $v_p(y_p)=1$ for some $y_p\in K\setminus\{0\}$. Then every $D$ as above (with $D^{(p_0)}=D$ and $\Db=D_0$) is equivalent to $D'=\{(ux,y):(x,y)\in D\}$ for some $u\in\Z_{v_1}^\ast$, where $D'$ again satisfies $D'^{(p_0)}=D'$ and $\bar D'=D_0$, and
+\[
+z^{D'}_{p^e}=v_p\ \ (p>3,\ p^e\,\|\,v_1),\qquad z^{D'}_3=z^{D}_3\ \ (\text{if }3\mid v_1).
+\]
+\end{proposition}
+
+\begin{proof}
+Write $z^D_{p^e}=\lambda_pv_p$. Since $f(1)\in K\setminus\{0\}$ (Lemma~\ref{lem:orbits}) and $z^D_{p^e}(f(1))=1$, $\lambda_p$ is a unit. Evaluating at $y_p$ gives $\lambda_p=\pi_{p^e}(x_p)^2$ for $x_p\in f^{-1}(y_p)$, and $x_p$ is a unit modulo $p$. Choose $u\in\Z_{v_1}^\ast$ with $u\equiv x_p^{-1}\pmod{p^e}$ for all $p>3$ and $u\equiv 1\pmod 3$ if $3\mid v_1$. The map $(x,y)\mapsto(ux,y)$ is multiplication by the unit $U\in\Z_V^\ast$ with $U\equiv u\pmod{v_1}$ and $U\equiv 1\pmod{v_2}$, so $D'$ is equivalent to $D$; it commutes with multiplication by $p_0$ and fixes $\{0\}\times\Z_{v_2}$ pointwise. Finally $f_{D'}(ux)=f_D(x)$, so $z^{D'}_M=\pi_M(u)^2z^D_M$ for every $M\mid v_1$, which gives the claim.
+\end{proof}
+
+Since $\pi_3(x)^2\in\{0,1\}$, $z_3$ lies in $Z_3\cap\{0,1\}^{K\setminus\{0\}}$. Under the hypothesis of Proposition~\ref{prop:norm}, the vector $z^{D'}_{v_1}$ (squares modulo $v_1$) therefore lies in the finite set $\mathcal Z$ obtained by combining $(v_p)_{p>3}$ with each element of $Z_3\cap\{0,1\}^{K\setminus\{0\}}$ by the Chinese remainder theorem ($|\mathcal Z|=1$ if $3\nmid v_1$).
+
+\begin{lemma}[Possible values of $x(y)$]\label{lem:cand}
+Let $y\in K\setminus\{0\}$. Exactly one element $x$ of $f^{-1}(y)=\{\pm x\}$ lies in $\{1,\dots,(v_1-1)/2\}$; it satisfies $x^2\equiv z_{v_1}(y)\pmod{v_1}$ and $x\ne v_1/3$, and $f(\pm m^kx)=m^ky$ for $k=0,1,2$.
+\end{lemma}
+
+\begin{proof}
+$v_1$ is odd, $x\ne 0$; Theorem~\ref{thm:bruck}(c),(f).
+\end{proof}
+
+\begin{algorithm}\label{alg:search}
+Input $m$, $D_0$, and $\mathcal Z$. For each $z\in\mathcal Z$: for each orbit representative $y_i$ let $C_i=\{x\in\{1,\dots,\frac{v_1-1}{2}\}\setminus\{\frac{v_1}{3}\} : x^2\equiv z(y_i)\pmod{v_1}\}$. Enumerate all choices $x_i\in C_i$ such that the $\langle m\rangle$-orbits of the $x_i$ are pairwise distinct and the set
+\[
+D_\sigma=(\{0\}\times D_0)\;\cup\;\{(\pm v_1/3,0)\}_{\text{if } m\equiv 2 \bmod 3}\;\cup\;\bigcup_{i}\{(\pm m^kx_i,\,m^ky_i):k=0,1,2\}
+\]
+has all its pairwise differences distinct in $\Z_{v_1}\times\Z_{v_2}$. Output all such $D_\sigma$.
+\end{algorithm}
+
+\begin{theorem}[Criterion for uniqueness]\label{thm:criterion}
+Let $m\ge 5$ be a prime power such that every cyclic planar difference set of order $m$ is equivalent to a Singer difference set, and fix $D_0$ as in Lemma~\ref{lem:pin}. Assume that
+\begin{enumerate}[label=(\roman*)]
+\item $L_{p^e}$ is free of rank one for every prime $p>3$ with $p^e\,\|\,v_1$, and
+\item every set output by Algorithm~\ref{alg:search} is equivalent to a Singer difference set of order $m^2$.
+\end{enumerate}
+Then every cyclic projective plane of order $m^2$ is Desarguesian.
+\end{theorem}
+
+\begin{proof}
+Let $F$ be a cyclic planar difference set of order $m^2$. By Lemma~\ref{lem:pin} and Proposition~\ref{prop:norm}, $F$ is equivalent to some $D'$ with $D'^{(m)}=D'$, $\bar D'=D_0$ and $z^{D'}_{v_1}\in\mathcal Z$. By Theorem~\ref{thm:bruck}, Lemma~\ref{lem:orbits} and Lemma~\ref{lem:cand}, $D'=D_\sigma$ for the choice $x_i\in f_{D'}^{-1}(y_i)\cap\{1,\dots,\frac{v_1-1}{2}\}$, which is admissible in Algorithm~\ref{alg:search}; hence $D'$ is output. By (ii), $F$ is equivalent to a Singer difference set, and the plane it generates is isomorphic to $\PG(2,m^2)$.
+\end{proof}
+
+\begin{remark}[Number of solutions]\label{rem:count}
+If $D$ is output, so is $\{(ux,y):(x,y)\in D\}$ for every $u\in\Z_{v_1}^\ast$ with $u^2=1$, since these dilations preserve $D_0$, all multipliers and all squared coordinates; and two such dilations give the same set if and only if $u'=\pm u$. As $v_1$ is odd there are $2^{\omega(v_1)}$ square roots of unity modulo $v_1$, so the outputs come in families of $2^{\omega(v_1)-1}$ equivalent sets. In all our computations the number of outputs is exactly $2^{\omega(v_1)-1}$. This consistency check is not used in the proof.
+\end{remark}
+
+\begin{remark}[Using the multiplier $p_0$]\label{rem:p0}
+Lemma~\ref{lem:pin} provides $D^{(p_0)}=D$, not only $D^{(m)}=D$. By Theorem~\ref{thm:bruck}(c) with $k=p_0$ we then also have
+\begin{equation}\label{eq:equivp}
+z_M(p_0y)=p_0^2\,z_M(y)\qquad(y\in K),
+\end{equation}
+which implies~\eqref{eq:equiv}. Let $L^{(p_0)}_{p^e}\subseteq L_{p^e}$ and $Z^{(p_0)}_3\subseteq Z_3$ be defined as above with~\eqref{eq:equivp} in place of~\eqref{eq:equiv}. Since the dilation in Proposition~\ref{prop:norm} preserves $D^{(p_0)}=D$ and multiplies $z$ by a unit square, Proposition~\ref{prop:norm}, Theorem~\ref{thm:criterion} and Corollary~\ref{cor:searchfree} below remain valid with $L^{(p_0)}_{p^e}$ and $Z^{(p_0)}_3$ in place of $L_{p^e}$ and $Z_3$. The unknowns can then be taken to be the values of $z$ on representatives of the $\langle p_0\rangle$-orbits on $K\setminus\{0\}$, whose number we denote by $n_{Y,0}$; for $r_0\ge 2$ this is smaller than $n_Y$ by a factor of about $r_0$. Any set of equations~\eqref{eq:hom} gives an upper bound for the corank: if a subset of the rows already has corank one modulo $p$, and the normalized Singer set provides a solution of order $p$, then $L^{(p_0)}_p$ is free of rank one.
+\end{remark}
+
+\section{Sign rigidity}\label{sec:rigid}
+
+Knowing $z_{v_1}$ determines each preimage $x(y)$ up to a sign modulo each prime power dividing $v_1$. The following theorem shows that these signs are determined by the planar condition when $v_1$ has at most two prime factors, both simple. It does not assume that either set is equivalent to a Singer set.
+
+For a subset $D\subseteq\Z_{v_1}\times\Z_{v_2}$, $c\in\Z_{v_1}$ and $d\in\Z_{v_2}$ put
+\[
+\widehat D(c,d)=\sum_{(x,y)\in D}\zeta_{v_1}^{cx}\,\zeta_{v_2}^{dy}\in\Z[\zeta_V],\qquad \zeta_N=e^{2\pi i/N}.
+\]
+If $D$ is a planar difference set of order $m^2$, then applying the character $(x,y)\mapsto\zeta_{v_1}^{cx}\zeta_{v_2}^{dy}$ to~\eqref{eq:pds} gives
+\begin{equation}\label{eq:norm}
+|\widehat D(c,d)|^2=m^2\qquad\text{for }(c,d)\ne(0,0).
+\end{equation}
+For $u\in\Z_{v_1}^\ast$ write $D^{[u]}=\{(ux,y):(x,y)\in D\}$; then $\widehat{D^{[u]}}(c,d)=\widehat D(uc,d)$.
+
+\begin{theorem}[Sign rigidity]\label{thm:rigid}
+Let $D_1,D_2\subseteq\Z_{v_1}\times\Z_{v_2}$ be planar difference sets of order $m^2$ with $D_i^{(m)}=D_i$, $\bar D_1=\bar D_2$ and $z^{D_1}_{v_1}=z^{D_2}_{v_1}$.
+\begin{enumerate}[label=(\alph*)]
+\item If $v_1$ is prime, then $D_2=D_1$.
+\item If $v_1=p_1p_2$ with distinct primes $p_1,p_2$, then $D_2=D_1^{[u]}$ for some $u\in\Z_{v_1}^\ast$ with $u^2=1$.
+\end{enumerate}
+\end{theorem}
+
+The proof of (b) uses two lemmas.
+
+\begin{lemma}\label{lem:rhombus}
+Let $C,S,S'\in\mathbb C$ and $r>0$ with $C\ne 0$ and $|C+S|=|C-S|=|C+S'|=|C-S'|=r$. Then $S'=\pm S$.
+\end{lemma}
+
+\begin{proof}
+From $|C+S|=|C-S|$ we get $\operatorname{Re}(C\bar S)=0$, so $S=itC$ with $t\in\mathbb R$, and then $r^2=|C|^2(1+t^2)$ determines $|t|$. The same holds for $S'$ with the same $|t|$.
+\end{proof}
+
+\begin{lemma}[Non-vanishing]\label{lem:nonvan}
+Let $v_1=p_1p_2$ as in Theorem~\ref{thm:rigid}(b), let $D$ be a planar difference set of order $m^2$ in $\Z_{v_1}\times\Z_{v_2}$, and put $c_\pm=p_2\pm p_1\in\Z_{v_1}$. Then $\widehat D(c_+,d)+\widehat D(c_-,d)\ne 0$ for every $d\in\Z_{v_2}$.
+\end{lemma}
+
+\begin{proof}
+For $x\in\Z_{v_1}$ we have $\zeta_{v_1}^{c_\pm x}=a(x)\,b(x)^{\pm1}$ with $a(x)=\zeta_{v_1}^{p_2x}$ and $b(x)=\zeta_{v_1}^{p_1x}$, a $p_2$-th root of unity. Hence $b(x)^{\pm 1}\equiv 1$ modulo $(1-\zeta_{p_2})$ in $\Z[\zeta_V]$, and
+\[
+\widehat D(c_+,d)+\widehat D(c_-,d)\equiv 2\,\widehat D(p_2,d)\pmod{(1-\zeta_{p_2})}.
+\]
+Suppose the left side vanishes, and let $\mathfrak P$ be a prime ideal of $\Z[\zeta_V]$ above $p_2$. Since $p_2$ is a unit times $(1-\zeta_{p_2})^{p_2-1}$ in $\Z[\zeta_{p_2}]$, we have $1-\zeta_{p_2}\in\mathfrak P$, so $2\widehat D(p_2,d)\in\mathfrak P$. Its complex conjugate lies in $\Z[\zeta_V]$, so by~\eqref{eq:norm} (note $p_2\ne 0$ in $\Z_{v_1}$) $4m^2=|2\widehat D(p_2,d)|^2\in\mathfrak P\cap\Z=p_2\Z$. This is impossible, because $p_2$ divides the odd number $v_1$ and $\gcd(m,v_1)=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigid}]
+By Theorem~\ref{thm:bruck}, each $D_i$ is determined by $D_0=\bar D_i$ and the pairs $f_{D_i}^{-1}(y)=\{\pm x_i(y)\}$, $y\in K=K(D_0)$, and $x_1(y)^2=x_2(y)^2$ in $\Z_{v_1}$ for every $y\in K$.
+
+(a) In the field $\Z_{v_1}$ this gives $x_2(y)=\pm x_1(y)$, so $f_{D_2}^{-1}(y)=f_{D_1}^{-1}(y)$ for all $y\in K$, and $D_2=D_1$.
+
+(b) For $c\in\Z_{v_1}$ and $d\in\Z_{v_2}$,
+\begin{equation}\label{eq:hatD}
+\widehat{D_i}(c,d)=\sum_{y\in D_0}\zeta_{v_2}^{dy}+\sum_{y\in K}\zeta_{v_2}^{dy}\bigl(\zeta_{v_1}^{cx_i(y)}+\zeta_{v_1}^{-cx_i(y)}\bigr).
+\end{equation}
+If $c\in p_2\Z_{v_1}$, then $\zeta_{v_1}^{cx}$ depends only on $x\bmod p_1$, and $\zeta_{v_1}^{cx}+\zeta_{v_1}^{-cx}$ depends only on $\{\pm x\bmod p_1\}$, that is, on $x^2\bmod p_1$; similarly for $c\in p_1\Z_{v_1}$. Hence
+\begin{equation}\label{eq:nonunit}
+\widehat{D_1}(c,d)=\widehat{D_2}(c,d)\qquad\text{whenever } c\notin\Z_{v_1}^\ast .
+\end{equation}
+Now let $c_\pm=p_2\pm p_1$ as in Lemma~\ref{lem:nonvan}, and $a(x)$, $b(x)$ as in its proof. Since
+\[
+\bigl(ab+(ab)^{-1}\bigr)+\bigl(ab^{-1}+a^{-1}b\bigr)=(a+a^{-1})(b+b^{-1}),
+\]
+\eqref{eq:hatD} shows that $C(d)=\widehat{D_i}(c_+,d)+\widehat{D_i}(c_-,d)$ depends only on $D_0$ and on the values $x_i(y)^2$ modulo $p_1$ and modulo $p_2$, hence is the same for $i=1,2$. Put $S_i=\widehat{D_i}(c_+,1)-\widehat{D_i}(c_-,1)$. Then $\widehat{D_i}(c_\pm,1)=\tfrac12(C(1)\pm S_i)$, and $c_\pm\ne 0$, so~\eqref{eq:norm} gives $|C(1)\pm S_i|=2m$ for $i=1,2$. As $C(1)\ne 0$ by Lemma~\ref{lem:nonvan}, Lemma~\ref{lem:rhombus} yields $S_2=\pm S_1$, and therefore
+\[
+\widehat{D_2}(c_+,1)\in\bigl\{\widehat{D_1}(c_+,1),\ \widehat{D_1}(c_-,1)\bigr\}.
+\]
+Let $u\in\Z_{v_1}$ with $u\equiv 1\pmod{p_1}$ and $u\equiv-1\pmod{p_2}$. Then $u^2=1$, $up_2=p_2$ and $up_1=-p_1$, so $uc_+=c_-$ and $\widehat{D_1}(c_-,1)=\widehat{D_1^{[u]}}(c_+,1)$. Thus there is $E\in\{D_1,D_1^{[u]}\}$ with $\widehat{D_2}(c_+,1)=\widehat E(c_+,1)$. The set $E$ satisfies the hypotheses of the theorem with $D_1$ replaced by $E$, since $u^2=1$; in particular~\eqref{eq:nonunit} holds for $D_2$ and $E$.
+
+Next let $s\in\Z_{v_1}^\ast$ and choose $t\in\Z$ with $t\equiv s\pmod{v_1}$, $t\equiv 1\pmod{v_2}$ and $\gcd(t,V)=1$. The automorphism $\sigma_t$ of $\Q(\zeta_V)$ with $\zeta_V\mapsto\zeta_V^t$ maps $\zeta_{v_1}\mapsto\zeta_{v_1}^s$ and fixes $\zeta_{v_2}$, so $\sigma_t(\widehat D(c,1))=\widehat D(sc,1)$ for every $D$. Applying $\sigma_t$ to $\widehat{D_2}(c_+,1)=\widehat E(c_+,1)$ and using that $c_+$ is a unit modulo $v_1$ (it is prime to $p_1$ and to $p_2$), we obtain $\widehat{D_2}(c,1)=\widehat E(c,1)$ for all $c\in\Z_{v_1}^\ast$, and by~\eqref{eq:nonunit} for all $c\in\Z_{v_1}$.
+
+Finally, for a set $D$ as above put $g_D(x)=\sum_{y:(x,y)\in D}\zeta_{v_2}^{y}$, so that $\widehat D(c,1)=\sum_{x\in\Z_{v_1}}\zeta_{v_1}^{cx}g_D(x)$. Fourier inversion on $\Z_{v_1}$ gives $g_{D_2}=g_E$. For $x\ne 0$, Theorem~\ref{thm:bruck}(b) gives $g_D(x)=\zeta_{v_2}^{f_D(x)}$, hence $f_{D_2}(x)=f_E(x)$ for all $x\ne 0$, and $D_2=E$.
+\end{proof}
+
+\begin{corollary}[Search-free criterion]\label{cor:searchfree}
+Let $m\ge 3$ be a prime power such that every cyclic planar difference set of order $m$ is equivalent to a Singer difference set, and fix $D_0$ as in Lemma~\ref{lem:pin}. Assume that
+\begin{enumerate}[label=(\roman*)]
+\item $v_1$ is a prime or a product of two distinct primes,
+\item $L_{p}$ is free of rank one for every prime $p>3$ dividing $v_1$, and
+\item if $3\mid v_1$, then $Z_3\cap\{0,1\}^{K\setminus\{0\}}$ has exactly one element.
+\end{enumerate}
+Then every cyclic projective plane of order $m^2$ is Desarguesian. The same holds with $L^{(p_0)}_p$ and $Z^{(p_0)}_3$ in place of $L_p$ and $Z_3$ (Remark~\ref{rem:p0}).
+\end{corollary}
+
+\begin{proof}
+Let $S$ be a Singer difference set of order $m^2$ and $F$ any cyclic planar difference set of order $m^2$. By Lemma~\ref{lem:pin} and Proposition~\ref{prop:norm}, $S$ and $F$ are equivalent to sets $S'$ and $D'$ with $D'^{(m)}=D'$, $S'^{(m)}=S'$, $\bar D'=\bar S'=D_0$ and $z^{D'}_p=z^{S'}_p=v_p$ for every $p>3$ dividing $v_1$. If $3\mid v_1$, then $z^{D'}_3$ and $z^{S'}_3$ both lie in $Z_3\cap\{0,1\}^{K\setminus\{0\}}$ and are therefore equal. By the Chinese remainder theorem $z^{D'}_{v_1}=z^{S'}_{v_1}$, and Theorem~\ref{thm:rigid} shows that $D'=S'^{[u]}$ for some unit $u$. As $S'^{[u]}$ is equivalent to $S'$ (proof of Proposition~\ref{prop:norm}), $F$ is equivalent to a Singer difference set.
+\end{proof}
+
+Among the orders of Table~\ref{tab:results}, Corollary~\ref{cor:searchfree} applies to $m\in\{5,7,9,11,13,16,25,27,29,32,37\}$, which gives a second proof for these cases. It does not apply to $m=8$, where (iii) fails, to $m=17$, where $v_1=3\cdot7\cdot13$, or to $m\in\{19,23,31\}$, where $v_1$ is not squarefree. For these five the search of Algorithm~\ref{alg:search} is needed.
+
+\section{Computational results}\label{sec:comp}
+
+\subsection{Implementations}
+
+\emph{Implementation A} is the original one (Python scripts \lean{certify_squares.py}, \lean{certify_q64.py} and \lean{certify_289.py} in the directory \lean{computations/implementation-a/} of the repository). It constructs $D_0$ and a Singer difference set of order $m^2$ from finite fields, builds the orbit-reduced matrices of Remark~\ref{rem:orbitform}, verifies $\operatorname{rank}_{\F_p}=n_Y-1$ by elimination with unit pivots and checks that the remaining rows vanish modulo $p^e$, solves the system modulo $3$ (enumerating the affine solution space when it is not a point), and runs a depth-first search with minimum-remaining-values ordering in which partial assignments are pruned by the conditions of Theorem~\ref{thm:bruck}(d),(e). Every complete assignment is converted to a subset of $\Z_V$, checked to be a planar difference set by counting all $V-1$ differences, and compared with the dilates of the normalized Singer set.
+
+\emph{Implementation B} (\lean{computations/implementation-b/indep_certify.py}) was written afterwards without reusing any code of Implementation A. It implements $\F_Q$ for $Q\in\{m,m^2\}$ from a randomly chosen primitive polynomial and $\F_{Q^3}=\F_Q[X]/(h)$ for a random irreducible cubic $h$ such that $X$ generates $\F_{Q^3}^\ast/\F_Q^\ast$. It takes the Singer set $\{i: X^i\in\langle 1,X\rangle_{\F_Q}\}$ and verifies the planar property by counting differences. It chooses a $p_0$-fixed translate $D_0$, computes $K$ and $T$, and sets up~\eqref{eq:master} \emph{without} the orbit reduction: one row for every $d\in\Z_{v_2}\setminus\{0\}$, one unknown for every $y\in K$, the equivariance rows~\eqref{eq:equiv}, and (if $m\equiv 2\pmod 3$) the row $z(0)=\pi_M(v_1/3)^2$. The complete solution set over $\Z/p^e\Z$ is computed by a Smith-type elimination with full pivoting on $p$-adic valuation. The search of Algorithm~\ref{alg:search} uses forward checking against the set of differences already used and accepts a branch only if \emph{all} pairwise differences of the partial set are distinct in $\Z_V$, so it does not rely on Theorem~\ref{thm:bruck}(d). For the equivalence test, note that an output $D$ and the $p_0$-fixed Singer translate $S_1$ are both $m$-fixed, so $D=uS_1+t$ forces $(m-1)t=0$ in $\Z_V$; Implementation B tests all such $t$ and all $u$ mapping a unit of $S_1$ to a fixed unit of $D-t$. As a positive control, it brings the Singer set itself into normal form (Lemma~\ref{lem:pin} and Proposition~\ref{prop:norm}), checks that its squared coordinates satisfy the computed system, and checks that it appears among the outputs. Implementation B was run with two different random seeds, giving different fields, Singer sets and choices of $D_0$, for each new order with $m\le 37$.
+
+\emph{Implementation C} (C programs \lean{certify_next_layer.c}, \lean{rank_survey_200.c} and \lean{probe_large_powers.c} in \lean{computations/implementation-c/}) was written for the larger orders by the same agent as Implementation A. It uses the $\langle p_0\rangle$-reduced system of Remark~\ref{rem:p0}. The program \lean{certify_next_layer.c} constructs a verified $p_0$-fixed Singer set $D_0$ of order $m$ from a random primitive polynomial, computes the rank of the reduced system modulo each $p>3$ dividing $v_1$ and checks the kernel vector against all $v_2-1$ equations~\eqref{eq:hom}, solves the system modulo $3$, runs the search of Algorithm~\ref{alg:search} on $\langle p_0\rangle$-orbits, verifies every output by counting all $V-1$ differences in $\Z_V$, and tests it for equivalence with a Singer set of order $m^2$ constructed independently over $\F_{p_0^{6r_0}}$. It was run with two random seeds. The program \lean{probe_large_powers.c} computes only the ranks of the reduced systems, by Gaussian elimination in floating-point arithmetic in which every intermediate value is an integer of absolute value below $2^{53}$, so that the computation is exact.
+
+\subsection{Results for \texorpdfstring{$m\le 37$}{m <= 37}}
+
+Table~\ref{tab:results} summarizes the computations for all prime powers $5\le m\le 37$. In every case and for every prime $p>3$ with $p^e\,\|\,v_1$ the module $L_{p^e}$ is free of rank one; this includes the prime-power cases $p^e=7^3$ ($m=19$), $13^2$ ($m=23$) and $7^2$ ($m=31$). The coefficient matrix of~\eqref{eq:hom} with~\eqref{eq:equiv} has rank one less than the number of unknowns modulo $p$, and the last invariant factor vanishes modulo $p^e$. The candidate sets $C_i$ of Algorithm~\ref{alg:search} have between $1$ and $12$ elements; sets with more than $2^{\omega(v_1)-1}$ elements occur only for orbits with $p\mid x(y)$ and $p^2\mid v_1$ ($m=19,23,31$). If $3\mid v_1$, the system~\eqref{eq:three} has a unique solution except for $m=8$, where $Z_3$ is a line with three points, two of which lie in $\{0,1\}^{K\setminus\{0\}}$; the search finds no solution on one of them and the two expected solutions on the other. Both implementations (and, for Implementation~B, both random seeds) find exactly $2^{\omega(v_1)-1}$ outputs for every $m$; every output is a planar difference set equivalent to the Singer difference set, and the positive control succeeds in every run. The node counts of the two implementations differ slightly because their pruning differs. The whole of Table~\ref{tab:results} takes about one minute on a desktop computer.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrlrlcrrrr}
+\toprule
+$m$ & $q=m^2$ & $V$ & $v_1$ & $n_Y$ & $p^e\,\|\,v_1$, $p>3$ & $\F_3$ & \multicolumn{2}{c}{nodes} & outputs & $2^{\omega(v_1)-1}$\\
+ & & & & & & & A & B & & \\
+\midrule
+5 & 25 & 651 & $3\cdot 7$ & 3 & $7$ & 1 & 6 & 6 & 2 & 2 \\
+7 & 49 & 2\,451 & $43$ & 7 & $43$ & -- & 8 & 8 & 1 & 1 \\
+8 & 64 & 4\,161 & $3\cdot 19$ & 9 & $19$ & 3\,(2) & 18 & 18 & 2 & 2 \\
+9 & 81 & 6\,643 & $73$ & 12 & $73$ & -- & 13 & 13 & 1 & 1 \\
+11 & 121 & 14\,763 & $3\cdot 37$ & 18 & $37$ & 1 & 31 & 31 & 2 & 2 \\
+13 & 169 & 28\,731 & $157$ & 26 & $157$ & -- & 27 & 27 & 1 & 1 \\
+16 & 256 & 65\,793 & $241$ & 40 & $241$ & -- & 41 & 41 & 1 & 1 \\
+\rowcolor{gray!12} 17 & 289 & 83\,811 & $3\cdot 7\cdot 13$ & 45 & $7,\ 13$ & 1 & 158 & 148 & 4 & 4 \\
+\rowcolor{gray!12} 19 & 361 & 130\,683 & $7^{3}$ & 57 & $7^{3}$ & -- & 58 & 58 & 1 & 1 \\
+\rowcolor{gray!12} 23 & 529 & 280\,371 & $3\cdot 13^{2}$ & 84 & $13^{2}$ & 1 & 143 & 141 & 2 & 2 \\
+\rowcolor{gray!12} 25 & 625 & 391\,251 & $601$ & 100 & $601$ & -- & 101 & 101 & 1 & 1 \\
+\rowcolor{gray!12} 27 & 729 & 532\,171 & $19\cdot 37$ & 117 & $19,\ 37$ & -- & 234 & 226 & 2 & 2 \\
+\rowcolor{gray!12} 29 & 841 & 708\,123 & $3\cdot 271$ & 135 & $271$ & 1 & 226 & 226 & 2 & 2 \\
+\rowcolor{gray!12} 31 & 961 & 924\,483 & $7^{2}\cdot 19$ & 155 & $7^{2},\ 19$ & -- & 332 & 303 & 2 & 2 \\
+32 & 1\,024 & 1\,049\,601 & $3\cdot 331$ & 165 & $331$ & 1 & 276 & 276 & 2 & 2 \\
+\rowcolor{gray!12} 37 & 1\,369 & 1\,875\,531 & $31\cdot 43$ & 222 & $31,\ 43$ & -- & 533 & 433 & 2 & 2 \\
+\bottomrule
+\end{tabular}
+\caption{Computations for all prime powers $5\le m\le 37$; shaded rows are new. $n_Y=\lfloor(v_1-1)/6\rfloor$ is the number of orbits to be assigned. For every listed $p^e$ the solution module $L_{p^e}$ is free of rank one. Column $\F_3$: number of affine solutions of~\eqref{eq:three} (in parentheses: those with entries in $\{0,1\}$), or ``--'' if $3\nmid v_1$. ``nodes'': search-tree nodes of Implementations A and B. ``outputs'': number of sets output by Algorithm~\ref{alg:search}; all are equivalent to the Singer difference set.}
+\label{tab:results}
+\end{table}
+
+\subsection{Results for larger \texorpdfstring{$m$}{m}}
+
+Table~\ref{tab:large} summarizes the computations for $m\in\{49,\allowbreak 64,\allowbreak 81,\allowbreak 121,\allowbreak 125,\allowbreak 128,\allowbreak 169,\allowbreak 256,\allowbreak 289\}$. In each case $v_1$ is a prime or a product of two distinct primes, and for every prime $p>3$ dividing $v_1$ the $\langle p_0\rangle$-reduced system has corank exactly one modulo $p$, so $L^{(p_0)}_p$ is free of rank one. For $m=125$ and $m=128$, where $3\mid v_1$, the reduced system~\eqref{eq:three} has a unique solution, and it lies in $\{0,1\}^{K\setminus\{0\}}$. Thus the hypotheses of Corollary~\ref{cor:searchfree} hold for all nine values of $m$. For $m=256$ and $m=289$ the proof rests on these rank computations alone.
+
+For $m\le 169$ the search of Implementation~C was run as well. With both seeds it finds exactly $2^{\omega(v_1)-1}$ outputs, each of which is a planar difference set of order $m^2$ equivalent to the Singer difference set; the node counts of the two seeds coincide. For $m=81$ and $m=169$, where $v_1$ is prime, every candidate set $C_i$ has one element and the search is forced. As an independent check, Implementation~A was run for $m\in\{49,64,81\}$ ($837$, $2423$ and $1081$ nodes; for $m=81$ with a raised recursion limit) and Implementation~B for $m=49$ (two seeds, $753$ nodes) and $m=64$ ($1321$ nodes); both use the full $\langle m\rangle$-equivariant system, and both find the same number of outputs, all equivalent to the Singer difference set. Each run of \lean{certify_next_layer.c} takes less than a minute, and the two rank computations for $m=256$ and $m=289$ take $1.7$ and $49$ seconds.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrlrlcrr}
+\toprule
+$m$ & $q=m^2$ & $V$ & $v_1$ & $n_{Y,0}$ & $p>3$, $p\mid v_1$ & $\F_3$ & nodes (C) & outputs \\
+\midrule
+49 & 2\,401 & 5\,767\,203 & $13\cdot 181$ & 196 & $13,\ 181$ & -- & 377 & 2 \\
+64 & 4\,096 & 16\,781\,313 & $37\cdot 109$ & 112 & $37,\ 109$ & -- & 221 & 2 \\
+81 & 6\,561 & 43\,053\,283 & $6481$ & 270 & $6481$ & -- & 1 & 1 \\
+121 & 14\,641 & 214\,373\,523 & $13\cdot 1117$ & 1\,210 & $13,\ 1117$ & -- & 2\,327 & 2 \\
+125 & 15\,625 & 244\,156\,251 & $3\cdot 5167$ & 861 & $5167$ & 1 & 1\,436 & 2 \\
+128 & 16\,384 & 268\,451\,841 & $3\cdot 5419$ & 387 & $5419$ & 1 & 646 & 2 \\
+169 & 28\,561 & 815\,759\,283 & $28393$ & 2\,366 & $28393$ & -- & 1 & 1 \\
+256 & 65\,536 & 4\,295\,032\,833 & $97\cdot 673$ & 1\,360 & $97,\ 673$ & -- & -- & -- \\
+289 & 83\,521 & 6\,975\,840\,963 & $83233$ & 6\,936 & $83233$ & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Computations for the larger values of $m$; all orders are new. $n_{Y,0}$ is the number of $\langle p_0\rangle$-orbits on $K\setminus\{0\}$, i.e.\ the number of unknowns of the reduced system of Remark~\ref{rem:p0}. For every listed $p$ the reduced system has corank one modulo $p$. Column $\F_3$: number of solutions of the reduced system~\eqref{eq:three}, or ``--'' if $3\nmid v_1$. ``nodes (C)'': search-tree nodes of Implementation C (identical for both seeds); ``outputs'': number of sets found, all equivalent to the Singer difference set and equal to $2^{\omega(v_1)-1}$. For $m=256$ and $m=289$ the search is not needed.}
+\label{tab:large}
+\end{table}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+
+For $m\le 4$ the result is due to Hall~\cite{Hall1956} (see also~\cite{HuangSchmidt2009}). Let $5\le m\le 37$ be a prime power. By Facts~\ref{fact:base} and~\ref{fact:prop5}, every cyclic planar difference set of order $m$ is equivalent to a Singer difference set. The computations summarized in Table~\ref{tab:results} verify hypotheses (i) and (ii) of Theorem~\ref{thm:criterion}. Hence every cyclic projective plane of order $m^2$ is Desarguesian.
+
+Now let $m\in\{49,\allowbreak 64,\allowbreak 81,\allowbreak 121,\allowbreak 125,\allowbreak 128,\allowbreak 169,\allowbreak 256,\allowbreak 289\}$. Every cyclic projective plane of order $m$ is Desarguesian: by Fact~\ref{fact:bruck} for $m\in\{49,64,81\}$, by Fact~\ref{fact:base} for $m\in\{125,128\}$, and by the case just proved, with $m=11,13,16,17$, for $m\in\{121,169,256,289\}$. By Fact~\ref{fact:prop5}, every cyclic planar difference set of order $m$ is therefore equivalent to a Singer difference set. The computations summarized in Table~\ref{tab:large} verify the hypotheses of Corollary~\ref{cor:searchfree}, in the form of Remark~\ref{rem:p0}. Hence every cyclic projective plane of order $m^2$ is Desarguesian. \qed
+
+\section{Lean formalization}\label{sec:lean}
+
+The reduction lemmas and the sign-rigidity theorem have been formalized in Lean~4~\cite{MouraUllrich2021} using Mathlib~\cite{Mathlib2020}, in three files: \lean{SquareOrderPlanes.lean} (4\,289 lines; 33 theorems, 77 lemmas, 18 definitions), \lean{SquareOrderSignRigidity.lean} (1\,139 lines; 5 theorems, 22 lemmas, 3 definitions) and \lean{SquareOrderTwoPrimeEquiv.lean} (498 lines; 2 theorems, 6 lemmas). They rely on two auxiliary files. All five files are in the directory \lean{lean/FormalConjectures/ErdosProblems/} of the repository \url{https://github.com/square-order-planes/cyclic-planes-square-orders}. They import utilities of the \lean{formal-conjectures} repository~\cite{FormalConjectures} and are built inside a checkout of it at commit \texttt{f606af16}, in its directory \lean{FormalConjectures/ErdosProblems/}; they are not part of \lean{formal-conjectures} itself. The scripts \lean{lean/build.sh} and \lean{lean/build.ps1} check out \lean{formal-conjectures} at that commit, add the five files, build them and run the axiom checks. The formalization works with finite subsets of \texttt{ZMod} and states the planar property directly: every non-zero $d$ has exactly one representation $d=p_1-p_2$ with $p_1\ne p_2$ in the set. The main formal statements and their counterparts here are:
+\begin{itemize}[leftmargin=1.5em]\sloppy
+\item \lean{square_order_canonical_m_fixed}: Fact~\ref{fact:mult} for order $m^2$. Hall's multiplier theorem and the existence of a translate fixed by every prime divisor of the order are proved in an auxiliary file, for cyclic planar difference sets of arbitrary order.
+\item \lean{isZModPDS_iff_crt_isProdPDS}: transfer along $\Z_V\cong\Z_{v_1}\times\Z_{v_2}$.
+\item \lean{pin_baer_subplane}: Lemma~\ref{lem:pin}, including $p_0g=g$. The equivalence of $\Db$ with $D_0$, i.e.\ the use of Facts~\ref{fact:base} and~\ref{fact:bruck}, is a hypothesis.
+\item \lean{bruck_result6}, \lean{bruck_result7_unique}, \lean{bruck_result8_mul}, \lean{bruck_result8_neg}, \lean{bruck_result9_iff}, \lean{bruck_result10_two_to_one}, \lean{bruck_result10_card_KSet}, \lean{bruck_result10_surj}, \lean{huang_schmidt_lemma14}: Theorem~\ref{thm:bruck}; \lean{domain_mul_m_eq_neg_iff}, \lean{codomain_mul_m_ne_self_of_mem_KSet}: Lemma~\ref{lem:orbits}(a),(b).
+\item \lean{second_moment_master_eq}, \lean{second_moment_homogeneous}, \lean{second_moment_mod_three}, \lean{zSq_mul_m}, \lean{second_moment_orbit_homogeneous}: Theorem~\ref{thm:master}, Corollaries~\ref{cor:hom} and~\ref{cor:three}, \eqref{eq:equiv}, Remark~\ref{rem:orbitform}; \lean{zSq_mul_k}, \lean{second_moment_k_orbit_homogeneous}, \lean{second_moment_k_orbit_mod_three}: the same for the orbits of an arbitrary multiplier $k$, in particular $k=p_0$ (Remark~\ref{rem:p0}).
+\item \lean{unit_pivot_kernel_eq_span}: a rank-one kernel criterion over an arbitrary commutative ring, in terms of an explicit elimination certificate; \lean{simultaneous_crt_dilation_normalization}: Proposition~\ref{prop:norm}; \lean{residual_sign_symmetry_count}: Remark~\ref{rem:count}.
+\item \lean{candidate_rep_unique_and_orbit_forced}: Lemma~\ref{lem:cand}; \lean{check_and_add_iff_isProdPDS}, \lean{complete_assignment_isZModPDS}: the planar property of a complete assignment, transported back to $\Z_V$.
+\item \leanv{prime_v}{_unique_of_eq_zSq}: Theorem~\ref{thm:rigid}(a); \leanv{two_prime_v}{_sign_rigidity}: Theorem~\ref{thm:rigid}(b). Its ingredients include \lean{prodCharSum_normSq}~\eqref{eq:norm}, \lean{complex_eq_or_eq_neg_of_rhombus} (Lemma~\ref{lem:rhombus}), \lean{prodCharSum_add_sub_ne_zero} (Lemma~\ref{lem:nonvan}), \lean{prodCharSum_eq_of_coprime} (the Galois step) and \lean{eq_of_prodCharSum_eq_all_fst} (Fourier inversion).
+\item \leanv{prime_v}{_equiv_of_rank_one}, \leanv{two_prime_v}{_equiv_of_rank_one}: the core of Corollary~\ref{cor:searchfree}: two normalized sets whose squared coordinates lie in the same rank-one module, and agree modulo $3$, differ by a dilation. \leanv{two_prime_v}{_equiv_of_k_orbit_linear_system} states the same with the hypotheses expressed directly as properties of the $\langle k\rangle$-orbit-reduced linear system (every solution modulo $p$ is a multiple of a given vector, and the system modulo $3$ has at most one solution), which are what Implementation~C computes.
+\end{itemize}
+With Lean~4.33.1 and Mathlib at revision \texttt{0df444a3}, the command
+\begin{center}\texttt{lake --wfail build FormalConjectures.ErdosProblems.SquareOrderPlanes}\\
+\texttt{FormalConjectures.ErdosProblems.SquareOrderSignRigidity}\\
+\texttt{FormalConjectures.ErdosProblems.SquareOrderTwoPrimeEquiv}\end{center}
+succeeds. Because the \texttt{formal-conjectures} library disables warnings for \texttt{sorry}, a successful build does not by itself exclude \texttt{sorry}. We therefore enumerated all constants defined in the five files ($292$ in \lean{SquareOrderPlanes.lean}, $47$ in \lean{SquareOrderSignRigidity.lean}, $14$ in \lean{SquareOrderTwoPrimeEquiv.lean}, and $128$ and $519$ in the two auxiliary files) and collected the axioms each depends on (script \lean{lean/AxiomAudit.lean}; output in \lean{results/lean/}). All of them depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; none is declared as an axiom, and none depends on \texttt{sorryAx}. The repository contains no \texttt{sorry}. The two auxiliary files were written by the same AI agent during earlier work on Erd\H{o}s Problems 329 and 707. The following are not formalized: Facts~\ref{fact:prop5}, \ref{fact:base} and~\ref{fact:bruck}, the construction of Singer difference sets, and the per-order computations of Section~\ref{sec:comp}. The formalization therefore certifies the reductions and the sign-rigidity theorem, not Theorem~\ref{thm:main} itself.
+
+\section{Open questions}\label{sec:remarks}
+
+\begin{enumerate}[label=\arabic*.]
+\item In all twenty-five cases of Tables~\ref{tab:results} and~\ref{tab:large}, each module $L_{p^e}$ with $p>3$ is free of rank one. Implementation~C also computed the ranks, without the search and without a classification of order $m$, for all $59$ prime powers $3\le m\le 200$, and found corank one modulo $p$ for every prime $p>3$ dividing $v_1$, with free rank-one modules modulo $p^e$ in the three cases with $e\ge 2$ ($m=19,23,31$). Modulo $3$ the corank is $0$ for every $m\equiv 2\pmod 3$ in this range except $m=8$. Rank computations for $m\in\{243,256,289,361,512\}$ give the same picture, including $p^e=13^2$ for $m=361$ and corank $0$ modulo $3$ for $m=512$. We do not know a proof that $L_{p^e}$ is free of rank one for all prime powers $m$. Together with Theorem~\ref{thm:rigid}, such a proof would show that every cyclic plane of order $m^2$ is Desarguesian whenever this holds for order $m$, $v_1$ is a prime or a product of two distinct primes, and the system modulo $3$ behaves as above.
+\item Theorem~\ref{thm:rigid} covers $v_1$ prime or a product of two distinct primes. It would be interesting to extend it to $v_1$ with three or more prime factors (the first cases are $m=17$, $47$) and to $v_1$ that is not squarefree (the first case is $m=19$), where the planar condition may still force the signs but the argument above does not apply.
+\item The method needs the classification of cyclic planes of order $m$ as input. For $m\in\{41,43,47\}$ such a classification is not known. On the other hand, Theorem~\ref{thm:main} now provides it for $m\in\{361,529,625,729,841,961,1024,1369\}$. For $m=625$, $729$ and $961$, $v_1$ is prime ($390001$, $530713$ and $922561$), and for $m=529$ and $1369$ it is a product of two primes ($37\cdot 7549$ and $13\cdot 144061$), in all cases prime to $3$; for these five orders Corollary~\ref{cor:searchfree} reduces the classification of the planes of order $m^2$ to a rank computation with about $1.6\cdot 10^4$ ($m=625$), $1.5\cdot 10^4$ ($m=729$), $2.3\cdot 10^4$ ($m=529$), $7.7\cdot 10^4$ ($m=961$) and $1.6\cdot 10^5$ ($m=1369$) unknowns, compared with about $1.1\cdot 10^4$ in the rank computation for $m=361$ mentioned above. For $m=361$ ($v_1=13^2\cdot 769$), $841$ ($37\cdot 61\cdot 313$) and $1024$ ($13\cdot 61\cdot 1321$) a search or an extension of Theorem~\ref{thm:rigid} would also be needed.
+\end{enumerate}
+
+\paragraph{Code and data.} {\sloppy The repository \url{https://github.com/square-order-planes/cyclic-planes-square-orders} contains the Lean files with their build and audit scripts (\lean{lean/}), the three implementations of the computations (\lean{computations/}), the outputs of the runs reported here, including the data of Tables~\ref{tab:results} and~\ref{tab:large} (\lean{results/}), and this paper (\lean{paper/}).\par}
+
+\begin{thebibliography}{99}\small
+
+\bibitem{BaumertGordon2004}
+L.~D. Baumert and D.~M. Gordon, On the existence of cyclic difference sets with small parameters, in: \emph{High Primes and Misdemeanours: Lectures in Honour of the 60th Birthday of Hugh Cowie Williams}, Fields Inst. Commun. \textbf{41}, Amer. Math. Soc., Providence, RI, 2004, pp.~61--68. \href{https://doi.org/10.1090/fic/041/05}{doi:10.1090/fic/041/05}.
+
+\bibitem{Bruck1960}
+R.~H. Bruck, Quadratic extensions of cyclic planes, in: \emph{Combinatorial Analysis}, Proc. Sympos. Appl. Math. \textbf{10}, Amer. Math. Soc., Providence, RI, 1960, pp.~15--44. \href{https://doi.org/10.1090/psapm/010/0117652}{doi:10.1090/psapm/010/0117652}.
+
+\bibitem{ChanLawWong2011}
+K.~Y. Chan, H.~F. Law and P.~P.~W. Wong, On polar ovals in cyclic projective planes, \emph{Innov. Incidence Geom.} \textbf{12} (2011), 35--48. \href{https://doi.org/10.2140/iig.2011.12.35}{doi:10.2140/iig.2011.12.35}.
+
+\bibitem{EllersKarzel1964}
+E.~Ellers and H.~Karzel, Endliche Inzidenzgruppen, \emph{Abh. Math. Sem. Univ. Hamburg} \textbf{27} (1964), 250--264. \href{https://doi.org/10.1007/BF02993220}{doi:10.1007/BF02993220}.
+
+\bibitem{FormalConjectures}
+Google DeepMind, \emph{formal-conjectures}, \url{https://github.com/google-deepmind/formal-conjectures}, commit \texttt{f606af160664c5a10952e9a957b100a1cd45bbeb}.
+
+\bibitem{Gordon1994}
+D.~M. Gordon, The prime power conjecture is true for $n<2{,}000{,}000$, \emph{Electron. J. Combin.} \textbf{1} (1994). \href{https://doi.org/10.37236/1186}{doi:10.37236/1186}.
+
+\bibitem{Hall1947}
+M.~Hall, Jr., Cyclic projective planes, \emph{Duke Math. J.} \textbf{14} (1947), 1079--1090. \href{https://doi.org/10.1215/S0012-7094-47-01482-8}{doi:10.1215/S0012-7094-47-01482-8}.
+
+\bibitem{Hall1956}
+M.~Hall, Jr., A survey of difference sets, \emph{Proc. Amer. Math. Soc.} \textbf{7} (1956), 975--986. \href{https://doi.org/10.1090/S0002-9939-1956-0082502-7}{doi:10.1090/S0002-9939-1956-0082502-7}.
+
+\bibitem{Huang2010}
+Y.~Huang, \emph{The interplay of designs and difference sets}, PhD thesis, Nanyang Technological University, Singapore, 2010. \href{https://doi.org/10.32657/10356/43666}{doi:10.32657/10356/43666}.
+
+\bibitem{HuangSchmidt2009}
+Y.~Huang and B.~Schmidt, Uniqueness of some cyclic projective planes, \emph{Des. Codes Cryptogr.} \textbf{50} (2009), 253--266. \href{https://doi.org/10.1007/s10623-008-9229-z}{doi:10.1007/s10623-008-9229-z}. Statement numbers follow the author-hosted version dated 15 January 2008, \url{https://personal.ntu.edu.sg/bernhard/Publications/pub/Singer.pdf}, in which Result~5 of the published version is called Proposition~5.
+
+\bibitem{Jungnickel2008}
+D.~Jungnickel, The isomorphism problem for abelian projective planes, \emph{Appl. Algebra Engrg. Comm. Comput.} \textbf{19} (2008), 195--200. \href{https://doi.org/10.1007/s00200-008-0070-4}{doi:10.1007/s00200-008-0070-4}.
+
+\bibitem{LawWong2008}
+H.~F. Law and P.~P.~W. Wong, On quadratic extensions of cyclic projective planes, in: \emph{Algebraic Geometry and Its Applications}, Ser. Number Theory Appl. \textbf{5}, World Scientific, Singapore, 2008, pp.~434--466. \href{https://doi.org/10.1142/9789812793430_0024}{doi:10.1142/9789812793430\_0024}.
+
+\bibitem{Mathlib2020}
+The mathlib Community, The Lean mathematical library, in: \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, pp.~367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem{McFarlandRice1978}
+R.~L. McFarland and B.~F. Rice, Translates and multipliers of abelian difference sets, \emph{Proc. Amer. Math. Soc.} \textbf{68} (1978), 375--379. \href{https://doi.org/10.2307/2043126}{doi:10.2307/2043126}.
+
+\bibitem{MouraUllrich2021}
+L.~de~Moura and S.~Ullrich, The Lean~4 theorem prover and programming language, in: \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci., Springer, 2021, pp.~625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{Singer1938}
+J.~Singer, A theorem in finite projective geometry and some applications to number theory, \emph{Trans. Amer. Math. Soc.} \textbf{43} (1938), 377--385. \href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{doi:10.1090/S0002-9947-1938-1501951-4}.
+
+\end{thebibliography}
+
+\end{document}
