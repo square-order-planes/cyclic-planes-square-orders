@@ -1,0 +1,4 @@
+q= 7 p= 7 gcd(p-1,t)=3 t= 57: admissible g for each p-fixed translate F1: [[19], [0], [38]]
+q=13 p=13 gcd(p-1,t)=3 t=183: admissible g for each p-fixed translate F1: [[122], [0], [61]]
+q= 4 p= 2 gcd(p-1,t)=1 t= 21: admissible g for each p-fixed translate F1: [[0]]
+q=16 p= 2 gcd(p-1,t)=1 t=273: admissible g for each p-fixed translate F1: [[0]]

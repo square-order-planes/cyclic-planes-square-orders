@@ -1,0 +1,1 @@
+numpy>=1.24  # Implementation B only; Implementation A uses the standard library

@@ -1,0 +1,92 @@
+=== [STAGE 3: Algorithm 5.4 Search (2 seeds) for m=361 & m=1024] Sun Dec  6 03:05:37 PM UTC 2026 ===
+==================================================================================
+p0_search (Algorithm 5.4) | m=361 (19^2) | q=130321 | V=16983693363 | v1=129961 | v2=130683
+  seed=0 | D0_hash=78be0c3459d7110b | nY0=10830 | omega(v1)=2 (expected sols=2)
+  [CERT 0] mod 169 (13^2): active=10830, unit_QRs=9997 (rescaled=0)
+  [CERT 1] mod 769 (769^1): active=10830, unit_QRs=10816 (rescaled=0)
+  [BITSET] n_dorb=10830, row_bits=65344 => 0.09 GB RAM
+    [FORCED COMPLETION VERIFIED] depth=1833/10830 -> ALL 10830 orbits exact-checked in parallel!
+    [SOL #1 FOUND] nodes=1881
+    [FORCED COMPLETION VERIFIED] depth=1828/10830 -> ALL 10830 orbits exact-checked in parallel!
+    [SOL #2 FOUND] nodes=3894
+  [SEARCH DONE] max|C_j|=13, forced=13/10830, nodes=3941, solutions=2 (expected 2) in 108.00s
+  [SINGER O(q)] Built genuine trace-hyperplane Singer PDS over GF(19^12) (q+1=130322 pts, Baer=362) in 3.56s
+  [ALIGN] Genuine Singer Baer aligned to D0 via r=91172, g=0
+  [CHECK SOL #1/2]
+    [VERIFIED] DIRECT FULL Z_V BITSET (ALL V-1 DIFFS) | EXPLICIT Z_V EQUIV: M_mult=12333299297 (a_dil=397, r=91172) T_shift=0 (g=0) [176.89s]
+  [CHECK SOL #2/2]
+    [VERIFIED] DIRECT FULL Z_V BITSET (ALL V-1 DIFFS) | EXPLICIT Z_V EQUIV: M_mult=5700614315 (a_dil=5011, r=91172) T_shift=0 (g=0) [169.61s]
+==> CERTIFIED (Algorithm 5.4 + Exact Z_V Singer Equiv): m=361 (q=130321), total=458.13s
+==================================================================================
+p0_search (Algorithm 5.4) | m=361 (19^2) | q=130321 | V=16983693363 | v1=129961 | v2=130683
+  seed=100 | D0_hash=a720b3e944de7fc5 | nY0=10830 | omega(v1)=2 (expected sols=2)
+  [CERT 0] mod 169 (13^2): active=10830, unit_QRs=9997 (rescaled=0)
+  [CERT 1] mod 769 (769^1): active=10830, unit_QRs=10816 (rescaled=0)
+  [BITSET] n_dorb=10830, row_bits=65344 => 0.09 GB RAM
+    [FORCED COMPLETION VERIFIED] depth=1809/10830 -> ALL 10830 orbits exact-checked in parallel!
+    [SOL #1 FOUND] nodes=1810
+    [FORCED COMPLETION VERIFIED] depth=1809/10830 -> ALL 10830 orbits exact-checked in parallel!
+    [SOL #2 FOUND] nodes=3606
+  [SEARCH DONE] max|C_j|=13, forced=13/10830, nodes=3606, solutions=2 (expected 2) in 127.78s
+  [SINGER O(q)] Built genuine trace-hyperplane Singer PDS over GF(19^12) (q+1=130322 pts, Baer=362) in 3.81s
+  [ALIGN] Genuine Singer Baer aligned to D0 via r=45551, g=0
+  [CHECK SOL #1/2]
+    [VERIFIED] DIRECT FULL Z_V BITSET (ALL V-1 DIFFS) | EXPLICIT Z_V EQUIV: M_mult=11479501637 (a_dil=46507, r=45551) T_shift=0 (g=0) [170.74s]
+  [CHECK SOL #2/2]
+    [VERIFIED] DIRECT FULL Z_V BITSET (ALL V-1 DIFFS) | EXPLICIT Z_V EQUIV: M_mult=3219551939 (a_dil=28086, r=45551) T_shift=0 (g=0) [175.86s]
+==> CERTIFIED (Algorithm 5.4 + Exact Z_V Singer Equiv): m=361 (q=130321), total=478.33s
+==================================================================================
+p0_search (Algorithm 5.4) | m=1024 (2^10) | q=1048576 | V=1099512676353 | v1=1047553 | v2=1049601
+  seed=0 | D0_hash=9a1d6fc2017938df | nY0=17460 | omega(v1)=3 (expected sols=4)
+  [CERT 0] mod 13 (13^1): active=17460, unit_QRs=16117 (rescaled=0)
+  [CERT 1] mod 61 (61^1): active=17459, unit_QRs=17173 (rescaled=0)
+  [CERT 2] mod 1321 (1321^1): active=17459, unit_QRs=17446 (rescaled=0)
+  [BITSET] n_dorb=17460, row_bits=524864 => 1.15 GB RAM
+    [FORCED COMPLETION VERIFIED] depth=2458/17460 -> ALL 17460 orbits exact-checked in parallel!
+    [SOL #1 FOUND] nodes=2459
+    [FORCED COMPLETION VERIFIED] depth=2458/17460 -> ALL 17460 orbits exact-checked in parallel!
+    [SOL #2 FOUND] nodes=3573
+    [FORCED COMPLETION VERIFIED] depth=2458/17460 -> ALL 17460 orbits exact-checked in parallel!
+    [SOL #3 FOUND] nodes=6007
+    [FORCED COMPLETION VERIFIED] depth=2458/17460 -> ALL 17460 orbits exact-checked in parallel!
+    [SOL #4 FOUND] nodes=7121
+  [SEARCH DONE] max|C_j|=4, forced=24/17460, nodes=7121, solutions=4 (expected 4) in 3862.44s
+  [SINGER O(q)] Built genuine trace-hyperplane Singer PDS over GF(2^60) (q+1=1048577 pts, Baer=1025) in 133.01s
+  [ALIGN] Genuine Singer Baer aligned to D0 via r=691505, g=0
+  [CHECK SOL #1/4]
+    [VERIFIED] EXACT Z_V SET-EQUALITY TO GENUINE SINGER + p0-FIXED VERIFIED | EXPLICIT Z_V EQUIV: M_mult=985426987163 (a_dil=165381, r=691505) T_shift=0 (g=0) [0.57s]
+  [CHECK SOL #2/4]
+    [VERIFIED] EXACT Z_V SET-EQUALITY TO GENUINE SINGER + p0-FIXED VERIFIED | EXPLICIT Z_V EQUIV: M_mult=356291949359 (a_dil=318105, r=691505) T_shift=0 (g=0) [0.57s]
+  [CHECK SOL #3/4]
+    [VERIFIED] EXACT Z_V SET-EQUALITY TO GENUINE SINGER + p0-FIXED VERIFIED | EXPLICIT Z_V EQUIV: M_mult=769129411487 (a_dil=285592, r=691505) T_shift=0 (g=0) [0.58s]
+  [CHECK SOL #4/4]
+    [VERIFIED] EXACT Z_V SET-EQUALITY TO GENUINE SINGER + p0-FIXED VERIFIED | EXPLICIT Z_V EQUIV: M_mult=572589525035 (a_dil=197894, r=691505) T_shift=0 (g=0) [0.58s]
+==> CERTIFIED (Algorithm 5.4 + Exact Z_V Singer Equiv): m=1024 (q=1048576), total=3998.27s
+==================================================================================
+p0_search (Algorithm 5.4) | m=1024 (2^10) | q=1048576 | V=1099512676353 | v1=1047553 | v2=1049601
+  seed=100 | D0_hash=1c5e97f638387b2e | nY0=17460 | omega(v1)=3 (expected sols=4)
+  [CERT 0] mod 13 (13^1): active=17460, unit_QRs=16117 (rescaled=0)
+  [CERT 1] mod 61 (61^1): active=17459, unit_QRs=17173 (rescaled=0)
+  [CERT 2] mod 1321 (1321^1): active=17459, unit_QRs=17446 (rescaled=0)
+  [BITSET] n_dorb=17460, row_bits=524864 => 1.15 GB RAM
+    [FORCED COMPLETION VERIFIED] depth=2243/17460 -> ALL 17460 orbits exact-checked in parallel!
+    [SOL #1 FOUND] nodes=2244
+    [FORCED COMPLETION VERIFIED] depth=2243/17460 -> ALL 17460 orbits exact-checked in parallel!
+    [SOL #2 FOUND] nodes=3143
+    [FORCED COMPLETION VERIFIED] depth=2243/17460 -> ALL 17460 orbits exact-checked in parallel!
+    [SOL #3 FOUND] nodes=5362
+    [FORCED COMPLETION VERIFIED] depth=2243/17460 -> ALL 17460 orbits exact-checked in parallel!
+    [SOL #4 FOUND] nodes=6261
+  [SEARCH DONE] max|C_j|=4, forced=24/17460, nodes=6261, solutions=4 (expected 4) in 4850.04s
+  [SINGER O(q)] Built genuine trace-hyperplane Singer PDS over GF(2^60) (q+1=1048577 pts, Baer=1025) in 143.39s
+  [ALIGN] Genuine Singer Baer aligned to D0 via r=618295, g=0
+  [CHECK SOL #1/4]
+    [VERIFIED] EXACT Z_V SET-EQUALITY TO GENUINE SINGER + p0-FIXED VERIFIED | EXPLICIT Z_V EQUIV: M_mult=756809121739 (a_dil=266677, r=618295) T_shift=0 (g=0) [0.65s]
+  [CHECK SOL #2/4]
+    [VERIFIED] EXACT Z_V SET-EQUALITY TO GENUINE SINGER + p0-FIXED VERIFIED | EXPLICIT Z_V EQUIV: M_mult=41670827596 (a_dil=216809, r=618295) T_shift=0 (g=0) [0.63s]
+  [CHECK SOL #3/4]
+    [VERIFIED] EXACT Z_V SET-EQUALITY TO GENUINE SINGER + p0-FIXED VERIFIED | EXPLICIT Z_V EQUIV: M_mult=901315038616 (a_dil=437416, r=618295) T_shift=0 (g=0) [0.62s]
+  [CHECK SOL #4/4]
+    [VERIFIED] EXACT Z_V SET-EQUALITY TO GENUINE SINGER + p0-FIXED VERIFIED | EXPLICIT Z_V EQUIV: M_mult=66320707081 (a_dil=126651, r=618295) T_shift=0 (g=0) [0.61s]
+==> CERTIFIED (Algorithm 5.4 + Exact Z_V Singer Equiv): m=1024 (q=1048576), total=4996.48s
+=== [STAGE 3 DONE] Sun Dec  6 09:03:39 PM UTC 2026 ===

@@ -1,0 +1,95 @@
+certify_next_layer (OpenMP threads = 2)
+========================================================================
+CERTIFYING m = 49 (7^2) => q = m^2 = 2401, V = 5767203
+  v1 = 2353 = 13 * 181 (omega=2, expected normalized sols = 2), v2 = 2451
+  [Step 1] D0 built & verified (p0-fixed PDS): |K0|=1176, nY0=196, nd0=212 (0.00s)
+  [Step 2] p=13^1 (196x196): rk=195, co=1, bnz=0, self-checked on all 2450 rows & all QR!
+  [Step 2] p=181^1 (196x196): rk=195, co=1, bnz=0, self-checked on all 2450 rows & all QR!
+  [Step 2 done in 0.05s]
+  [Step 4] z3-branch 1/1: max|C_j|=2, forced=16/196, nodes=377, sols=2
+  [Step 4 done in 0.09s: total_nodes=377, total_solutions=2 (expected 2)]
+  [Step 5a] Genuine Singer PDS over GF(7^12) built & aligned (r=2069, g=0) in 0.19s
+  [Step 5b] Sol #1/2: DIRECT Z_V PDS CHECK PASSED (5767202 diffs) & EXACT SINGER EQUIV (a_dil=110, a^2 mod v1=335) [0.02s]
+  [Step 5b] Sol #2/2: DIRECT Z_V PDS CHECK PASSED (5767202 diffs) & EXACT SINGER EQUIV (a_dil=71, a^2 mod v1=335) [0.02s]
+  ==> CERTIFIED: EVERY cyclic projective plane of order q = 49^2 = 2401 is DESARGUESIAN!
+      (Assuming base case order m=49; exact_identity_hit=0; total=0.37s)
+========================================================================
+CERTIFYING m = 64 (2^6) => q = m^2 = 4096, V = 16781313
+  v1 = 4033 = 37 * 109 (omega=2, expected normalized sols = 2), v2 = 4161
+  [Step 1] D0 built & verified (p0-fixed PDS): |K0|=2016, nY0=112, nd0=119 (0.00s)
+  [Step 2] p=37^1 (112x112): rk=111, co=1, bnz=0, self-checked on all 4160 rows & all QR!
+  [Step 2] p=109^1 (112x112): rk=111, co=1, bnz=0, self-checked on all 4160 rows & all QR!
+  [Step 2 done in 0.16s]
+  [Step 4] z3-branch 1/1: max|C_j|=2, forced=4/112, nodes=221, sols=2
+  [Step 4 done in 0.31s: total_nodes=221, total_solutions=2 (expected 2)]
+  [Step 5a] Genuine Singer PDS over GF(2^36) built & aligned (r=4118, g=0) in 0.20s
+  [Step 5b] Sol #1/2: DIRECT Z_V PDS CHECK PASSED (16781312 diffs) & EXACT SINGER EQUIV (a_dil=1831, a^2 mod v1=1138) [0.08s]
+  [Step 5b] Sol #2/2: DIRECT Z_V PDS CHECK PASSED (16781312 diffs) & EXACT SINGER EQUIV (a_dil=240, a^2 mod v1=1138) [0.07s]
+  ==> CERTIFIED: EVERY cyclic projective plane of order q = 64^2 = 4096 is DESARGUESIAN!
+      (Assuming base case order m=64; exact_identity_hit=0; total=0.81s)
+========================================================================
+CERTIFYING m = 81 (3^4) => q = m^2 = 6561, V = 43053283
+  v1 = 6481 = 6481 (omega=1, expected normalized sols = 1), v2 = 6643
+  [Step 1] D0 built & verified (p0-fixed PDS): |K0|=3240, nY0=270, nd0=285 (0.01s)
+  [Step 2] p=6481^1 (270x270): rk=269, co=1, bnz=0, self-checked on all 6642 rows & all QR!
+  [Step 2 done in 0.25s]
+  [Step 4] z3-branch 1/1: ALL 270 orbits have |C_j| = 1 => ZERO BACKTRACKING!
+  [Step 4 done in 0.00s: total_nodes=1, total_solutions=1 (expected 1)]
+  [Step 5a] Genuine Singer PDS over GF(3^24) built & aligned (r=2708, g=0) in 2.26s
+  [Step 5b] Sol #1/1: DIRECT Z_V PDS CHECK PASSED (43053282 diffs) & EXACT SINGER EQUIV (a_dil=371, a^2 mod v1=1540) [0.26s]
+  ==> CERTIFIED: EVERY cyclic projective plane of order q = 81^2 = 6561 is DESARGUESIAN!
+      (Assuming base case order m=81; exact_identity_hit=0; total=2.77s)
+========================================================================
+CERTIFYING m = 121 (11^2) => q = m^2 = 14641, V = 214373523
+  v1 = 14521 = 13 * 1117 (omega=2, expected normalized sols = 2), v2 = 14763
+  [Step 1] D0 built & verified (p0-fixed PDS): |K0|=7260, nY0=1210, nd0=1250 (0.00s)
+  [Step 2] p=13^1 (1210x1210): rk=1209, co=1, bnz=0, self-checked on all 14762 rows & all QR!
+  [Step 2] p=1117^1 (1210x1210): rk=1209, co=1, bnz=0, self-checked on all 14762 rows & all QR!
+  [Step 2 done in 3.02s]
+  [Step 4] z3-branch 1/1: max|C_j|=2, forced=94/1210, nodes=2327, sols=2
+  [Step 4 done in 12.11s: total_nodes=2327, total_solutions=2 (expected 2)]
+  [Step 5a] Genuine Singer PDS over GF(11^12) built & aligned (r=8033, g=0) in 6.33s
+  [Step 5b] Sol #1/2: DIRECT Z_V PDS CHECK PASSED (214373522 diffs) & EXACT SINGER EQUIV (a_dil=4702, a^2 mod v1=7842) [4.34s]
+  [Step 5b] Sol #2/2: DIRECT Z_V PDS CHECK PASSED (214373522 diffs) & EXACT SINGER EQUIV (a_dil=4234, a^2 mod v1=7842) [4.17s]
+  ==> CERTIFIED: EVERY cyclic projective plane of order q = 121^2 = 14641 is DESARGUESIAN!
+      (Assuming base case order m=121; exact_identity_hit=0; total=29.97s)
+========================================================================
+CERTIFYING m = 125 (5^3) => q = m^2 = 15625, V = 244156251
+  v1 = 15501 = 3 * 5167 (omega=2, expected normalized sols = 2), v2 = 15751
+  [Step 1] D0 built & verified (p0-fixed PDS): |K0|=7750, nY0=861, nd0=875 (0.00s)
+  [Step 2] p=3: corank=0, total_sols=1, admissible({0,1})=1
+  [Step 2] p=5167^1 (875x861): rk=860, co=1, bnz=0, self-checked on all 15750 rows & all QR!
+  [Step 2 done in 2.74s]
+  [Step 4] z3-branch 1/1: max|C_j|=2, forced=287/861, nodes=1436, sols=2
+  [Step 4 done in 15.47s: total_nodes=1436, total_solutions=2 (expected 2)]
+  [Step 5a] Genuine Singer PDS over GF(5^18) built & aligned (r=7358, g=0) in 9.60s
+  [Step 5b] Sol #1/2: DIRECT Z_V PDS CHECK PASSED (244156250 diffs) & EXACT SINGER EQUIV (a_dil=638, a^2 mod v1=4018) [5.01s]
+  [Step 5b] Sol #2/2: DIRECT Z_V PDS CHECK PASSED (244156250 diffs) & EXACT SINGER EQUIV (a_dil=4529, a^2 mod v1=4018) [4.77s]
+  ==> CERTIFIED: EVERY cyclic projective plane of order q = 125^2 = 15625 is DESARGUESIAN!
+      (Assuming base case order m=125; exact_identity_hit=0; total=37.60s)
+========================================================================
+CERTIFYING m = 128 (2^7) => q = m^2 = 16384, V = 268451841
+  v1 = 16257 = 3 * 5419 (omega=2, expected normalized sols = 2), v2 = 16513
+  [Step 1] D0 built & verified (p0-fixed PDS): |K0|=8128, nY0=387, nd0=394 (0.02s)
+  [Step 2] p=3: corank=0, total_sols=1, admissible({0,1})=1
+  [Step 2] p=5419^1 (394x387): rk=386, co=1, bnz=0, self-checked on all 16512 rows & all QR!
+  [Step 2 done in 2.71s]
+  [Step 4] z3-branch 1/1: max|C_j|=2, forced=129/387, nodes=646, sols=2
+  [Step 4 done in 19.02s: total_nodes=646, total_solutions=2 (expected 2)]
+  [Step 5a] Genuine Singer PDS over GF(2^42) built & aligned (r=2554, g=0) in 2.53s
+  [Step 5b] Sol #1/2: DIRECT Z_V PDS CHECK PASSED (268451840 diffs) & EXACT SINGER EQUIV (a_dil=5510, a^2 mod v1=8281) [5.18s]
+  [Step 5b] Sol #2/2: DIRECT Z_V PDS CHECK PASSED (268451840 diffs) & EXACT SINGER EQUIV (a_dil=91, a^2 mod v1=8281) [5.30s]
+  ==> CERTIFIED: EVERY cyclic projective plane of order q = 128^2 = 16384 is DESARGUESIAN!
+      (Assuming base case order m=128; exact_identity_hit=0; total=34.76s)
+========================================================================
+CERTIFYING m = 169 (13^2) => q = m^2 = 28561, V = 815759283
+  v1 = 28393 = 28393 (omega=1, expected normalized sols = 1), v2 = 28731
+  [Step 1] D0 built & verified (p0-fixed PDS): |K0|=14196, nY0=2366, nd0=2422 (0.00s)
+  [Step 2] p=28393^1 (2366x2366): rk=2365, co=1, bnz=0, self-checked on all 28730 rows & all QR!
+  [Step 2 done in 6.62s]
+  [Step 4] z3-branch 1/1: ALL 2366 orbits have |C_j| = 1 => ZERO BACKTRACKING!
+  [Step 4 done in 0.01s: total_nodes=1, total_solutions=1 (expected 1)]
+  [Step 5a] Genuine Singer PDS over GF(13^12) built & aligned (r=673, g=0) in 22.92s
+  [Step 5b] Sol #1/1: DIRECT Z_V PDS CHECK PASSED (815759282 diffs) & EXACT SINGER EQUIV (a_dil=3348, a^2 mod v1=22262) [18.55s]
+  ==> CERTIFIED: EVERY cyclic projective plane of order q = 169^2 = 28561 is DESARGUESIAN!
+      (Assuming base case order m=169; exact_identity_hit=0; total=48.10s)

@@ -1,0 +1,54 @@
+=== HARDWARE (Machine 1: run_ultra9.c) ===
+CPU(s):                                  13
+Model name:                              Intel(R) Core(TM) Ultra 9 386H
+NUMA node0 CPU(s):                       0-12
+Mem:                                     21Gi (WSL2 cap 22GB, swap=0; work disk 150GB ext4)
+
+=== ultra9_out/SUMMARY.txt ===
+[PASS] m961_p922561_A: m=961 p=922561 D0_A=4637f96e7aa345fd rk=76879/76880 co=1 all_rows=1 (10652.1s)
+[PASS] m961_p922561_B: m=961 p=922561 D0_B=390946ecb05466d6 rk=76879/76880 co=1 all_rows=1 (4031.3s)
+[PASS] m961_p922561_vA (Engine A verified ./ultra9_out/certs/cert_m961_p922561_B.bin): m=961 p=922561 sub=76879x76879 rk=76879 ker_ok=1 distinct=1 iso=(565238,0) (3830.6s)
+[PASS] m1369_p144061_A: m=1369 p=144061 D0_A=c0a2e0d6e33d25fa rk=156065/156066 co=1 all_rows=1 (70185.1s)
+
+=== CERTIFICATES + SHA-256 ===
+12b1484bb8ee7eb4c7f9dd61f4cc591a4d2420efc3f24b3df6836ffe04535da3  ultra9_out/certs/cert_m1369_p144061_A.bin
+5f78516de75effe0c2080e7d43ad0d0cf0551ac151840d2ebfc2aec4a15a4985  ultra9_out/certs/cert_m961_p922561_A.bin
+78ab4c468f258af1e2a992f02d703efec3f3022f926515243e4eb96c3f902b75  ultra9_out/certs/cert_m961_p922561_B.bin
+
+=== STAGE m961_p922561_A DETAILED STEP LOG (captured prior to later log rotation) ===
+==================================================================================
+[STAGE m961_p922561_A | IMPL A - Exact Bounded BLAS] m=961 (31^2) p=922561 | seed=0 | D0_hash=4637f96e7aa345fd
+  prim_poly(deg 6): [3,19,18,19,23,30,1]
+  mode=float64-dgemm (H=461280, K_chunk=8192, max_sum=1.743e+15 < 2^52) | dims=76880x76880 | OOC B=8192
+  [DISK CHECK] need=17.73 GB (<= 150 GB cap), avail=149.32 GB
+  [OOC BUILD] 76880x76880 mod 922561 (pack=4, 17.73 GB on disk, panel_B=8192)...
+  [OOC BUILD DONE] 95.10s
+  [OOC STEP] col=8192/76880 (28.7% work) rank=8192 nfree=0 step=1891.9s total=1891.9s
+  [OOC STEP] col=16384/76880 (51.3% work) rank=16384 nfree=0 step=2872.2s total=4764.1s
+  [OOC STEP] col=24576/76880 (68.5% work) rank=24576 nfree=0 step=2434.9s total=7199.0s
+  [OOC STEP] col=32768/76880 (81.1% work) rank=32768 nfree=0 step=1094.4s total=8293.3s
+  [OOC STEP] col=40960/76880 (89.8% work) rank=40960 nfree=0 step=519.6s total=8813.0s
+  [OOC STEP] col=49152/76880 (95.3% work) rank=49152 nfree=0 step=378.8s total=9191.8s
+  [OOC STEP] col=57344/76880 (98.4% work) rank=57344 nfree=0 step=290.7s total=9482.4s
+  [OOC STEP] col=65536/76880 (99.7% work) rank=65536 nfree=0 step=389.3s total=9871.8s
+  [OOC STEP] col=73728/76880 (100.0% work) rank=73728 nfree=0 step=172.6s total=10044.3s
+  [OOC STEP] col=76880/76880 (100.0% work) rank=76879 nfree=1 step=10.2s total=10054.5s
+  [OOC BACKSUB] kernel extracted in 371.83s
+  [RESULT A] m961_p922561_A: rk=76879 / 76880, corank=1, ker_all_nd0_ok=1 | bld=95.10s elm=10054.53s total=10646.49s
+
+=== FINAL run_ultra9.log TAIL (confirming all 4 stages completed cleanly before moving vA to Machine 2) ===
+==================================================================================
+run_ultra9 (rebalanced: m=961 [A,B,vA] + m=1369 p=144061 [A,vB]) | Caps: threads=13 (<=13), peak RAM ~18.0 GB (<=22 GB), peak disk ~55.1 GB (<=150 GB)
+  Workdir: ./ultra9_out (auto-resumes completed stages and OOC panels on restart!)
+==================================================================================
+
+>>> [ULTRA 9 JOB 1/2] ORDER m = 961 (q = 923,521, v1 = 922,561 prime) <<<
+[SKIP DONE] m961_p922561_A (cert already verified at ./ultra9_out/certs/cert_m961_p922561_A.bin)
+[SKIP DONE] m961_p922561_B (cert already verified at ./ultra9_out/certs/cert_m961_p922561_B.bin)
+[SKIP DONE] m961_p922561_vA
+>>> ORDER m = 961 FULLY DOUBLE-CERTIFIED! <<<
+
+
+>>> [ULTRA 9 JOB 2/2] ORDER m = 1369, p = 144,061 (q = 1,874,161, v1 = 13 * 144,061) <<<
+[SKIP DONE] m1369_p144061_A (cert already verified at ./ultra9_out/certs/cert_m1369_p144061_A.bin)
+(Note: m1369_p144061_B and m1369_p144061_vA cross-verification were completed on Machine 2, run_ryzen7.c.)
