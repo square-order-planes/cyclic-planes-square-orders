@@ -1,0 +1,78 @@
+=== [STAGE 2: Impl B (FLINT nmod_mat) for m=361, 729, 625, 1024, 529] Sun Dec  6 06:07:26 AM UTC 2026 ===
+==================================================================================
+[IMPL B - FLINT nmod_mat] m=361 (19^2) | v1=129961 | v2=130683 | seed_b=100 | D0_hash=a720b3e944de7fc5 | od=0.02s
+  prim_poly(deg 6): [10,5,5,14,4,5,1]
+  UNDECOMPOSED <p0>-reduced system: p=13 lam=10 dims=10951x10830 (0.95 GB)
+  [RESULT B] p=13: rk=10829 / 10830, corank=1, ker_all_nd0_ok=1 | bld=3.26s lu=53.81s
+  [CERT B SAVED] certs/cert_m361_p13_B.bin
+  [HENSEL LIFT Z/169Z] all_nd0_rows_ok=1 (11.52s)
+  [CERT B p^2 SAVED] certs/cert_m361_p169_B.bin
+==================================================================================
+[IMPL B - FLINT nmod_mat] m=361 (19^2) | v1=129961 | v2=130683 | seed_b=100 | D0_hash=a720b3e944de7fc5 | od=0.02s
+  prim_poly(deg 6): [10,5,5,14,4,5,1]
+  UNDECOMPOSED <p0>-reduced system: p=769 lam=361 dims=10951x10830 (0.95 GB)
+  [RESULT B] p=769: rk=10829 / 10830, corank=1, ker_all_nd0_ok=1 | bld=3.48s lu=85.87s
+  [CERT B SAVED] certs/cert_m361_p769_B.bin
+  [BAER CROSS-CHECK] D0_A=78be0c3459d7110b vs D0_B(seed=100)=a720b3e944de7fc5 (distinct=1, iso r=31064 g=0 ok=1)
+[VERIFY-CERT B (FLINT)] certs/cert_m361_p13_A.bin: m=361 p=13 lam=10 sub=10829x10829 => rk=10829, ker_all_rows=1 (NONSINGULAR CERTIFIED) | bld=3.61s lu=58.36s
+  [HENSEL LIFT CERT A -> Z/169Z] all_nd0_rows_ok=1 (11.97s)
+  [CERT A p^2 SAVED] certs/cert_m361_p169_A.bin
+  [BAER CROSS-CHECK] D0_A=78be0c3459d7110b vs D0_B(seed=100)=a720b3e944de7fc5 (distinct=1, iso r=31064 g=0 ok=1)
+[VERIFY-CERT B (FLINT)] certs/cert_m361_p769_A.bin: m=361 p=769 lam=361 sub=10829x10829 => rk=10829, ker_all_rows=1 (NONSINGULAR CERTIFIED) | bld=3.59s lu=82.69s
+==================================================================================
+[IMPL B - FLINT nmod_mat] m=729 (3^6) | v1=530713 | v2=532171 | seed_b=100 | D0_hash=5a64a43ec20cbeb9 | od=0.17s
+  prim_poly(deg 18): [2,1,0,0,1,0,2,0,2,2,1,0,0,2,1,1,1,0,1]
+  UNDECOMPOSED <p0>-reduced system: p=530713 lam=9 dims=14823x14742 (1.75 GB)
+  [RESULT B] p=530713: rk=14741 / 14742, corank=1, ker_all_nd0_ok=1 | bld=19.13s lu=477.93s
+  [CERT B SAVED] certs/cert_m729_p530713_B.bin
+  [BAER CROSS-CHECK] D0_A=26163343793081d2 vs D0_B(seed=100)=5a64a43ec20cbeb9 (distinct=1, iso r=330285 g=0 ok=1)
+[VERIFY-CERT B (FLINT)] certs/cert_m729_p530713_A.bin: m=729 p=530713 lam=9 sub=14741x14741 => rk=14741, ker_all_rows=1 (NONSINGULAR CERTIFIED) | bld=18.05s lu=440.06s
+==================================================================================
+[IMPL B - FLINT nmod_mat] m=625 (5^4) | v1=390001 | v2=391251 | seed_b=100 | D0_hash=47da38fbefe78748 | od=0.10s
+  prim_poly(deg 12): [3,4,2,3,4,0,0,2,3,4,4,1,1]
+  UNDECOMPOSED <p0>-reduced system: p=390001 lam=25 dims=16359x16250 (2.13 GB)
+  [RESULT B] p=390001: rk=16249 / 16250, corank=1, ker_all_nd0_ok=1 | bld=17.33s lu=606.93s
+  [CERT B SAVED] certs/cert_m625_p390001_B.bin
+  [BAER CROSS-CHECK] D0_A=20572f334331fcc0 vs D0_B(seed=100)=47da38fbefe78748 (distinct=1, iso r=71170 g=0 ok=1)
+[VERIFY-CERT B (FLINT)] certs/cert_m625_p390001_A.bin: m=625 p=390001 lam=25 sub=16249x16249 => rk=16249, ker_all_rows=1 (NONSINGULAR CERTIFIED) | bld=16.66s lu=606.69s
+==================================================================================
+[IMPL B - FLINT nmod_mat] m=1024 (2^10) | v1=1047553 | v2=1049601 | seed_b=100 | D0_hash=1c5e97f638387b2e | od=0.41s
+  prim_poly(deg 30): [1,1,0,0,0,1,1,1,1,1,1,1,0,1,0,1,0,1,0,1,1,0,1,0,0,0,1,1,0,1,1]
+  UNDECOMPOSED <p0>-reduced system: p=13 lam=4 dims=17530x17460 (2.45 GB)
+  [RESULT B] p=13: rk=17459 / 17460, corank=1, ker_all_nd0_ok=1 | bld=43.47s lu=271.26s
+  [CERT B SAVED] certs/cert_m1024_p13_B.bin
+==================================================================================
+[IMPL B - FLINT nmod_mat] m=1024 (2^10) | v1=1047553 | v2=1049601 | seed_b=100 | D0_hash=1c5e97f638387b2e | od=0.41s
+  prim_poly(deg 30): [1,1,0,0,0,1,1,1,1,1,1,1,0,1,0,1,0,1,0,1,1,0,1,0,0,0,1,1,0,1,1]
+  UNDECOMPOSED <p0>-reduced system: p=61 lam=4 dims=17530x17459 (2.45 GB)
+  [RESULT B] p=61: rk=17458 / 17459, corank=1, ker_all_nd0_ok=1 | bld=44.28s lu=389.59s
+  [CERT B SAVED] certs/cert_m1024_p61_B.bin
+==================================================================================
+[IMPL B - FLINT nmod_mat] m=1024 (2^10) | v1=1047553 | v2=1049601 | seed_b=100 | D0_hash=1c5e97f638387b2e | od=0.42s
+  prim_poly(deg 30): [1,1,0,0,0,1,1,1,1,1,1,1,0,1,0,1,0,1,0,1,1,0,1,0,0,0,1,1,0,1,1]
+  UNDECOMPOSED <p0>-reduced system: p=1321 lam=4 dims=17530x17459 (2.45 GB)
+  [RESULT B] p=1321: rk=17458 / 17459, corank=1, ker_all_nd0_ok=1 | bld=44.49s lu=649.36s
+  [CERT B SAVED] certs/cert_m1024_p1321_B.bin
+  [BAER CROSS-CHECK] D0_A=9a1d6fc2017938df vs D0_B(seed=100)=1c5e97f638387b2e (distinct=1, iso r=850582 g=0 ok=1)
+[VERIFY-CERT B (FLINT)] certs/cert_m1024_p13_A.bin: m=1024 p=13 lam=4 sub=17459x17459 => rk=17459, ker_all_rows=1 (NONSINGULAR CERTIFIED) | bld=44.26s lu=269.54s
+  [BAER CROSS-CHECK] D0_A=9a1d6fc2017938df vs D0_B(seed=100)=1c5e97f638387b2e (distinct=1, iso r=850582 g=0 ok=1)
+[VERIFY-CERT B (FLINT)] certs/cert_m1024_p61_A.bin: m=1024 p=61 lam=4 sub=17458x17458 => rk=17458, ker_all_rows=1 (NONSINGULAR CERTIFIED) | bld=40.51s lu=388.60s
+  [BAER CROSS-CHECK] D0_A=9a1d6fc2017938df vs D0_B(seed=100)=1c5e97f638387b2e (distinct=1, iso r=850582 g=0 ok=1)
+[VERIFY-CERT B (FLINT)] certs/cert_m1024_p1321_A.bin: m=1024 p=1321 lam=4 sub=17458x17458 => rk=17458, ker_all_rows=1 (NONSINGULAR CERTIFIED) | bld=40.76s lu=649.94s
+==================================================================================
+[IMPL B - FLINT nmod_mat] m=529 (23^2) | v1=279313 | v2=280371 | seed_b=100 | D0_hash=5add9bc05884c104 | od=0.05s
+  prim_poly(deg 6): [7,7,3,9,21,5,1]
+  UNDECOMPOSED <p0>-reduced system: p=37 lam=11 dims=23453x23276 (4.37 GB)
+  [RESULT B] p=37: rk=23275 / 23276, corank=1, ker_all_nd0_ok=1 | bld=24.13s lu=847.13s
+  [CERT B SAVED] certs/cert_m529_p37_B.bin
+==================================================================================
+[IMPL B - FLINT nmod_mat] m=529 (23^2) | v1=279313 | v2=280371 | seed_b=100 | D0_hash=5add9bc05884c104 | od=0.04s
+  prim_poly(deg 6): [7,7,3,9,21,5,1]
+  UNDECOMPOSED <p0>-reduced system: p=7549 lam=529 dims=23453x23276 (4.37 GB)
+  [RESULT B] p=7549: rk=23275 / 23276, corank=1, ker_all_nd0_ok=1 | bld=21.70s lu=1720.92s
+  [CERT B SAVED] certs/cert_m529_p7549_B.bin
+  [BAER CROSS-CHECK] D0_A=441dbe15494b8254 vs D0_B(seed=100)=5add9bc05884c104 (distinct=1, iso r=143518 g=0 ok=1)
+[VERIFY-CERT B (FLINT)] certs/cert_m529_p37_A.bin: m=529 p=37 lam=11 sub=23275x23275 => rk=23275, ker_all_rows=1 (NONSINGULAR CERTIFIED) | bld=24.36s lu=894.08s
+  [BAER CROSS-CHECK] D0_A=441dbe15494b8254 vs D0_B(seed=100)=5add9bc05884c104 (distinct=1, iso r=143518 g=0 ok=1)
+[VERIFY-CERT B (FLINT)] certs/cert_m529_p7549_A.bin: m=529 p=7549 lam=529 sub=23275x23275 => rk=23275, ker_all_rows=1 (NONSINGULAR CERTIFIED) | bld=27.86s lu=1860.40s
+=== [STAGE 2 DONE] Sun Dec  6 09:11:49 AM UTC 2026 ===

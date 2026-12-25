@@ -1,0 +1,39 @@
+[
+ {
+  "mod_241^1": {
+   "p": 241,
+   "e": 1,
+   "n_unknowns": 120,
+   "rows": 392,
+   "rank_mod_p": 119,
+   "kernel_orders": [
+    241
+   ],
+   "rhs_mod_M": 0,
+   "all_coords_square": true,
+   "n_zero_mod_p": 0
+  },
+  "m": 16,
+  "v1": 241,
+  "v2": 273,
+  "V": 65793,
+  "nY": 40,
+  "v1_factors": {
+   "241": 1
+  },
+  "singer_satisfies_system": true,
+  "candidate_size_histogram": [
+   {
+    "1": 40
+   }
+  ],
+  "nodes": 41,
+  "n_solutions": 1,
+  "distinct_solutions": 1,
+  "all_pds": true,
+  "all_singer_equivalent": true,
+  "singer_normal_form_found": true,
+  "expected_count_2^(omega-1)": 1,
+  "seconds": 0.2
+ }
+]

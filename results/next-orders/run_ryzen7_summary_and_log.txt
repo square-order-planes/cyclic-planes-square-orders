@@ -1,0 +1,497 @@
+=== HARDWARE (Machine 2: run_ryzen7.c) ===
+CPU(s):                                  6
+Model name:                              AMD Ryzen 7 PRO 6850H with Radeon Graphics
+NUMA node0 CPU(s):                       0-5
+Mem:                                     11Gi (WSL2 cap 12GB, swap=0; work disk 150GB ext4)
+
+=== ryzen7_out/SUMMARY.txt ===
+[PASS] m841_p37_A: m=841 p=37 D0_A=3ea3cd37dc11e151 rk=58869/58870 co=1 all_rows=1 (2868.9s)
+[PASS] m841_p61_A: m=841 p=61 D0_A=3ea3cd37dc11e151 rk=58869/58870 co=1 all_rows=1 (2807.8s)
+[PASS] m841_p313_A: m=841 p=313 D0_A=3ea3cd37dc11e151 rk=58869/58870 co=1 all_rows=1 (6863.8s)
+[PASS] m841_p37_B: m=841 p=37 D0_B=f3d134c96704d2a2 rk=58869/58870 co=1 all_rows=1 (457.6s)
+[PASS] m841_p61_B: m=841 p=61 D0_B=f3d134c96704d2a2 rk=58869/58870 co=1 all_rows=1 (452.4s)
+[PASS] m841_p313_B: m=841 p=313 D0_B=f3d134c96704d2a2 rk=58869/58870 co=1 all_rows=1 (498.0s)
+[PASS] m841_p37_vB (Engine B verified ./ryzen7_out/certs/cert_m841_p37_A.bin): m=841 p=37 sub=58869x58869 rk=58869 ker_ok=1 distinct=1 iso=(454807,0) (631.0s)
+[PASS] m841_p61_vB (Engine B verified ./ryzen7_out/certs/cert_m841_p61_A.bin): m=841 p=61 sub=58869x58869 rk=58869 ker_ok=1 distinct=1 iso=(454807,0) (638.0s)
+[PASS] m841_p313_vB (Engine B verified ./ryzen7_out/certs/cert_m841_p313_A.bin): m=841 p=313 sub=58869x58869 rk=58869 ker_ok=1 distinct=1 iso=(454807,0) (640.4s)
+[PASS] m841_search_seedA: Algorithm 5.4 + Exact Z_V Singer Equiv PASSED (4658.0s)
+[PASS] m841_search_seedB: Algorithm 5.4 + Exact Z_V Singer Equiv PASSED (4924.9s)
+[PASS] m1369_p13_A: m=1369 p=13 D0_A=c0a2e0d6e33d25fa rk=156065/156066 co=1 all_rows=1 (15331.2s)
+[PASS] m1369_p13_B: m=1369 p=13 D0_B=7c267a5b199993d8 rk=156065/156066 co=1 all_rows=1 (10007.4s)
+[PASS] m1369_p13_vA (Engine A verified ./ryzen7_out/certs/cert_m1369_p13_B.bin): m=1369 p=13 sub=156065x156065 rk=156065 ker_ok=1 distinct=1 iso=(1873685,0) (3865.4s)
+[PASS] m1369_p144061_B: m=1369 p=144061 D0_B=7c267a5b199993d8 rk=156065/156066 co=1 all_rows=1 (24710.3s)
+[PASS] m1369_p144061_vA (Engine A verified ./ryzen7_out/certs/cert_m1369_p144061_B.bin): m=1369 p=144061 sub=156065x156065 rk=156065 ker_ok=1 distinct=1 iso=(1873685,0) (4443.2s)
+
+=== CERTIFICATES + SHA-256 ===
+6dee8edd900a4ee191bbedcaa4264b74de168f0137d538e3d83e8eaafb8615a7  ryzen7_out/certs/cert_m1369_p13_A.bin
+dd951ae8aab3f766bd03a67b9b5b0fd870b03e07a423adf8d24b1541650a2419  ryzen7_out/certs/cert_m1369_p13_B.bin
+04f8b6788879b4a65d53f2d665c7928026eb68f35bb901178fa6a0c191507f5c  ryzen7_out/certs/cert_m1369_p144061_B.bin
+207aad6d1a700c88e61de5f64bff2a685c59fd5cc88d37b356701526c79fab08  ryzen7_out/certs/cert_m841_p313_A.bin
+23d398023b18a6e9a81e61caa8309c423a7d3f5700d8d94bf7e48f0c571a3210  ryzen7_out/certs/cert_m841_p313_B.bin
+6e833abdf5ba5350ba822ffda4a79f3bb5a1bc8bd7e0f4727c13283a2b3ddcd4  ryzen7_out/certs/cert_m841_p37_A.bin
+59a72b4e4266f3276400e3c208d7f3daa49e80cc4b23ae20282a33da3ba2f754  ryzen7_out/certs/cert_m841_p37_B.bin
+0834229b82f5b39307125b3eb6976cb3af2a16c4c5cb4763dacc9d9eb9bc50f3  ryzen7_out/certs/cert_m841_p61_A.bin
+c4fe4b9cf85d09b7a76db75ef32f19aeae41b628ff5542cf71f1e83bfb8eda6c  ryzen7_out/certs/cert_m841_p61_B.bin
+
+=== FULL LOG: run_ryzen7.log ===
+==================================================================================
+run_ryzen7 (32% workload: m=841 + m=1369 p=13) | Caps: threads=6 (<=6), peak RAM ~8.8 GB (<=12 GB), peak disk ~12.2 GB (<=150 GB)
+  Workdir: ./ryzen7_out (auto-resumes completed stages and OOC panels on restart!)
+==================================================================================
+
+>>> [RYZEN 7 JOB 1/2] ORDER m = 841 (q = 707,281, v1 = 37 * 61 * 313) <<<
+==================================================================================
+[STAGE m841_p37_A | IMPL A - Exact Bounded BLAS] m=841 (29^2) p=37 | seed=0 | D0_hash=3ea3cd37dc11e151
+  prim_poly(deg 6): [15,6,27,3,15,27,1]
+  mode=float32-sgemm (H=18, K_chunk=8192, max_sum=2.654e+06 < 2^23) | dims=58870x58870 | IN-CORE B=2048
+    [IMPL A IN-CORE] col=2048/58870 (10.1%) rank=2048 nfree=0 step=242.0s total=242.0s
+    [IMPL A IN-CORE] col=4096/58870 (19.5%) rank=4096 nfree=0 step=217.0s total=459.0s
+    [IMPL A IN-CORE] col=6144/58870 (28.2%) rank=6144 nfree=0 step=203.1s total=662.2s
+    [IMPL A IN-CORE] col=8192/58870 (36.2%) rank=8192 nfree=0 step=197.3s total=859.4s
+    [IMPL A IN-CORE] col=10240/58870 (43.6%) rank=10240 nfree=0 step=182.3s total=1041.7s
+    [IMPL A IN-CORE] col=12288/58870 (50.5%) rank=12288 nfree=0 step=173.1s total=1214.8s
+    [IMPL A IN-CORE] col=14336/58870 (56.7%) rank=14336 nfree=0 step=160.7s total=1375.5s
+    [IMPL A IN-CORE] col=16384/58870 (62.4%) rank=16384 nfree=0 step=146.8s total=1522.2s
+    [IMPL A IN-CORE] col=18432/58870 (67.6%) rank=18432 nfree=0 step=138.5s total=1660.7s
+    [IMPL A IN-CORE] col=20480/58870 (72.3%) rank=20480 nfree=0 step=126.3s total=1787.0s
+    [IMPL A IN-CORE] col=22528/58870 (76.5%) rank=22528 nfree=0 step=120.3s total=1907.3s
+    [IMPL A IN-CORE] col=24576/58870 (80.2%) rank=24576 nfree=0 step=112.0s total=2019.2s
+    [IMPL A IN-CORE] col=26624/58870 (83.6%) rank=26624 nfree=0 step=102.8s total=2122.1s
+    [IMPL A IN-CORE] col=28672/58870 (86.5%) rank=28672 nfree=0 step=95.9s total=2218.0s
+    [IMPL A IN-CORE] col=30720/58870 (89.1%) rank=30720 nfree=0 step=87.0s total=2305.0s
+    [IMPL A IN-CORE] col=32768/58870 (91.3%) rank=32768 nfree=0 step=80.6s total=2385.6s
+    [IMPL A IN-CORE] col=34816/58870 (93.2%) rank=34816 nfree=0 step=72.8s total=2458.4s
+    [IMPL A IN-CORE] col=36864/58870 (94.8%) rank=36864 nfree=0 step=66.2s total=2524.6s
+    [IMPL A IN-CORE] col=38912/58870 (96.1%) rank=38912 nfree=0 step=58.1s total=2582.7s
+    [IMPL A IN-CORE] col=40960/58870 (97.2%) rank=40960 nfree=0 step=51.9s total=2634.6s
+    [IMPL A IN-CORE] col=43008/58870 (98.0%) rank=43008 nfree=0 step=45.4s total=2679.9s
+    [IMPL A IN-CORE] col=45056/58870 (98.7%) rank=45056 nfree=0 step=38.8s total=2718.8s
+    [IMPL A IN-CORE] col=47104/58870 (99.2%) rank=47104 nfree=0 step=33.2s total=2752.0s
+    [IMPL A IN-CORE] col=49152/58870 (99.6%) rank=49152 nfree=0 step=27.9s total=2779.9s
+    [IMPL A IN-CORE] col=51200/58870 (99.8%) rank=51200 nfree=0 step=22.7s total=2802.6s
+    [IMPL A IN-CORE] col=53248/58870 (99.9%) rank=53248 nfree=0 step=17.6s total=2820.2s
+    [IMPL A IN-CORE] col=55296/58870 (100.0%) rank=55296 nfree=0 step=12.8s total=2833.0s
+    [IMPL A IN-CORE] col=57344/58870 (100.0%) rank=57344 nfree=0 step=7.8s total=2840.8s
+    [IMPL A IN-CORE] col=58870/58870 (100.0%) rank=58869 nfree=1 step=1.8s total=2842.6s
+  [RESULT A] m841_p37_A: rk=58869 / 58870, corank=1, ker_all_nd0_ok=1 | bld=9.41s elm=2844.45s total=2868.92s
+==================================================================================
+[STAGE m841_p61_A | IMPL A - Exact Bounded BLAS] m=841 (29^2) p=61 | seed=0 | D0_hash=3ea3cd37dc11e151
+  prim_poly(deg 6): [15,6,27,3,15,27,1]
+  mode=float32-sgemm (H=30, K_chunk=8192, max_sum=7.373e+06 < 2^23) | dims=58870x58870 | IN-CORE B=2048
+    [IMPL A IN-CORE] col=2048/58870 (10.1%) rank=2048 nfree=0 step=223.7s total=223.7s
+    [IMPL A IN-CORE] col=4096/58870 (19.5%) rank=4096 nfree=0 step=209.0s total=432.7s
+    [IMPL A IN-CORE] col=6144/58870 (28.2%) rank=6144 nfree=0 step=198.8s total=631.5s
+    [IMPL A IN-CORE] col=8192/58870 (36.2%) rank=8192 nfree=0 step=187.2s total=818.7s
+    [IMPL A IN-CORE] col=10240/58870 (43.6%) rank=10240 nfree=0 step=177.3s total=996.0s
+    [IMPL A IN-CORE] col=12288/58870 (50.5%) rank=12288 nfree=0 step=168.5s total=1164.5s
+    [IMPL A IN-CORE] col=14336/58870 (56.7%) rank=14336 nfree=0 step=157.4s total=1321.9s
+    [IMPL A IN-CORE] col=16384/58870 (62.4%) rank=16384 nfree=0 step=146.2s total=1468.1s
+    [IMPL A IN-CORE] col=18432/58870 (67.6%) rank=18432 nfree=0 step=138.4s total=1606.5s
+    [IMPL A IN-CORE] col=20480/58870 (72.3%) rank=20480 nfree=0 step=128.2s total=1734.7s
+    [IMPL A IN-CORE] col=22528/58870 (76.5%) rank=22528 nfree=0 step=122.2s total=1856.9s
+    [IMPL A IN-CORE] col=24576/58870 (80.2%) rank=24576 nfree=0 step=112.5s total=1969.4s
+    [IMPL A IN-CORE] col=26624/58870 (83.6%) rank=26624 nfree=0 step=102.3s total=2071.7s
+    [IMPL A IN-CORE] col=28672/58870 (86.5%) rank=28672 nfree=0 step=95.4s total=2167.1s
+    [IMPL A IN-CORE] col=30720/58870 (89.1%) rank=30720 nfree=0 step=87.3s total=2254.4s
+    [IMPL A IN-CORE] col=32768/58870 (91.3%) rank=32768 nfree=0 step=79.4s total=2333.9s
+    [IMPL A IN-CORE] col=34816/58870 (93.2%) rank=34816 nfree=0 step=72.2s total=2406.1s
+    [IMPL A IN-CORE] col=36864/58870 (94.8%) rank=36864 nfree=0 step=65.0s total=2471.0s
+    [IMPL A IN-CORE] col=38912/58870 (96.1%) rank=38912 nfree=0 step=57.5s total=2528.5s
+    [IMPL A IN-CORE] col=40960/58870 (97.2%) rank=40960 nfree=0 step=50.7s total=2579.2s
+    [IMPL A IN-CORE] col=43008/58870 (98.0%) rank=43008 nfree=0 step=46.0s total=2625.2s
+    [IMPL A IN-CORE] col=45056/58870 (98.7%) rank=45056 nfree=0 step=37.8s total=2662.9s
+    [IMPL A IN-CORE] col=47104/58870 (99.2%) rank=47104 nfree=0 step=31.6s total=2694.6s
+    [IMPL A IN-CORE] col=49152/58870 (99.6%) rank=49152 nfree=0 step=27.8s total=2722.3s
+    [IMPL A IN-CORE] col=51200/58870 (99.8%) rank=51200 nfree=0 step=22.6s total=2744.9s
+    [IMPL A IN-CORE] col=53248/58870 (99.9%) rank=53248 nfree=0 step=17.1s total=2762.0s
+    [IMPL A IN-CORE] col=55296/58870 (100.0%) rank=55296 nfree=0 step=12.4s total=2774.4s
+    [IMPL A IN-CORE] col=57344/58870 (100.0%) rank=57344 nfree=0 step=7.0s total=2781.4s
+    [IMPL A IN-CORE] col=58870/58870 (100.0%) rank=58869 nfree=1 step=1.2s total=2782.6s
+  [RESULT A] m841_p61_A: rk=58869 / 58870, corank=1, ker_all_nd0_ok=1 | bld=8.16s elm=2783.88s total=2807.77s
+==================================================================================
+[STAGE m841_p313_A | IMPL A - Exact Bounded BLAS] m=841 (29^2) p=313 | seed=0 | D0_hash=3ea3cd37dc11e151
+  prim_poly(deg 6): [15,6,27,3,15,27,1]
+  mode=float32-sgemm (H=156, K_chunk=341, max_sum=8.299e+06 < 2^23) | dims=58870x58870 | IN-CORE B=2048
+    [IMPL A IN-CORE] col=2048/58870 (10.1%) rank=2048 nfree=0 step=636.5s total=636.5s
+    [IMPL A IN-CORE] col=4096/58870 (19.5%) rank=4096 nfree=0 step=593.1s total=1229.6s
+    [IMPL A IN-CORE] col=6144/58870 (28.2%) rank=6144 nfree=0 step=547.2s total=1776.8s
+    [IMPL A IN-CORE] col=8192/58870 (36.2%) rank=8192 nfree=0 step=513.2s total=2290.0s
+    [IMPL A IN-CORE] col=10240/58870 (43.6%) rank=10240 nfree=0 step=475.2s total=2765.2s
+    [IMPL A IN-CORE] col=12288/58870 (50.5%) rank=12288 nfree=0 step=444.6s total=3209.8s
+    [IMPL A IN-CORE] col=14336/58870 (56.7%) rank=14336 nfree=0 step=413.2s total=3623.1s
+    [IMPL A IN-CORE] col=16384/58870 (62.4%) rank=16384 nfree=0 step=376.6s total=3999.7s
+    [IMPL A IN-CORE] col=18432/58870 (67.6%) rank=18432 nfree=0 step=343.2s total=4342.8s
+    [IMPL A IN-CORE] col=20480/58870 (72.3%) rank=20480 nfree=0 step=319.6s total=4662.4s
+    [IMPL A IN-CORE] col=22528/58870 (76.5%) rank=22528 nfree=0 step=288.4s total=4950.9s
+    [IMPL A IN-CORE] col=24576/58870 (80.2%) rank=24576 nfree=0 step=261.8s total=5212.6s
+    [IMPL A IN-CORE] col=26624/58870 (83.6%) rank=26624 nfree=0 step=236.3s total=5448.9s
+    [IMPL A IN-CORE] col=28672/58870 (86.5%) rank=28672 nfree=0 step=212.9s total=5661.9s
+    [IMPL A IN-CORE] col=30720/58870 (89.1%) rank=30720 nfree=0 step=191.4s total=5853.2s
+    [IMPL A IN-CORE] col=32768/58870 (91.3%) rank=32768 nfree=0 step=170.5s total=6023.7s
+    [IMPL A IN-CORE] col=34816/58870 (93.2%) rank=34816 nfree=0 step=144.8s total=6168.5s
+    [IMPL A IN-CORE] col=36864/58870 (94.8%) rank=36864 nfree=0 step=127.0s total=6295.5s
+    [IMPL A IN-CORE] col=38912/58870 (96.1%) rank=38912 nfree=0 step=112.1s total=6407.6s
+    [IMPL A IN-CORE] col=40960/58870 (97.2%) rank=40960 nfree=0 step=96.5s total=6504.1s
+    [IMPL A IN-CORE] col=43008/58870 (98.0%) rank=43008 nfree=0 step=77.8s total=6581.9s
+    [IMPL A IN-CORE] col=45056/58870 (98.7%) rank=45056 nfree=0 step=66.8s total=6648.7s
+    [IMPL A IN-CORE] col=47104/58870 (99.2%) rank=47104 nfree=0 step=53.6s total=6702.3s
+    [IMPL A IN-CORE] col=49152/58870 (99.6%) rank=49152 nfree=0 step=42.2s total=6744.6s
+    [IMPL A IN-CORE] col=51200/58870 (99.8%) rank=51200 nfree=0 step=32.9s total=6777.5s
+    [IMPL A IN-CORE] col=53248/58870 (99.9%) rank=53248 nfree=0 step=22.5s total=6800.0s
+    [IMPL A IN-CORE] col=55296/58870 (100.0%) rank=55296 nfree=0 step=15.1s total=6815.1s
+    [IMPL A IN-CORE] col=57344/58870 (100.0%) rank=57344 nfree=0 step=7.7s total=6822.8s
+    [IMPL A IN-CORE] col=58870/58870 (100.0%) rank=58869 nfree=1 step=1.7s total=6824.5s
+  [RESULT A] m841_p313_A: rk=58869 / 58870, corank=1, ker_all_nd0_ok=1 | bld=9.55s elm=6836.62s total=6863.79s
+==================================================================================
+[STAGE m841_p37_B | IMPL B - 100% Pure-Int AVX2] m=841 (29^2) p=37 | seed_b=100 | D0_hash=f3d134c96704d2a2
+  prim_poly(deg 6): [18,3,15,19,19,27,1]
+  UNDECOMPOSED <p0>-reduced system: dims=59151x58870 | IN-CORE B=2048 (vpmaddwd 1-limb)
+  [IMPL B IN-CORE BUILD] 59151x58870 mod 37 (pure-int vpmaddwd, 1 B/elem, 3.48 GB RAM, B=2048)...
+  [IMPL B IN-CORE BUILD DONE] 19.51s
+    [IMPL B IN-CORE] col=2048/58870 (10.1%) rank=2048 nfree=0 step=42.9s total=42.9s
+    [IMPL B IN-CORE] col=4096/58870 (19.5%) rank=4096 nfree=0 step=36.5s total=79.4s
+    [IMPL B IN-CORE] col=6144/58870 (28.2%) rank=6144 nfree=0 step=33.1s total=112.5s
+    [IMPL B IN-CORE] col=8192/58870 (36.2%) rank=8192 nfree=0 step=31.7s total=144.1s
+    [IMPL B IN-CORE] col=10240/58870 (43.6%) rank=10240 nfree=0 step=29.6s total=173.8s
+    [IMPL B IN-CORE] col=12288/58870 (50.5%) rank=12288 nfree=0 step=27.1s total=200.8s
+    [IMPL B IN-CORE] col=14336/58870 (56.7%) rank=14336 nfree=0 step=25.7s total=226.5s
+    [IMPL B IN-CORE] col=16384/58870 (62.4%) rank=16384 nfree=0 step=24.2s total=250.7s
+    [IMPL B IN-CORE] col=18432/58870 (67.6%) rank=18432 nfree=0 step=21.4s total=272.2s
+    [IMPL B IN-CORE] col=20480/58870 (72.3%) rank=20480 nfree=0 step=18.7s total=290.9s
+    [IMPL B IN-CORE] col=22528/58870 (76.5%) rank=22528 nfree=0 step=17.6s total=308.5s
+    [IMPL B IN-CORE] col=24576/58870 (80.2%) rank=24576 nfree=0 step=16.1s total=324.6s
+    [IMPL B IN-CORE] col=26624/58870 (83.6%) rank=26624 nfree=0 step=14.3s total=338.9s
+    [IMPL B IN-CORE] col=28672/58870 (86.5%) rank=28672 nfree=0 step=12.2s total=351.0s
+    [IMPL B IN-CORE] col=30720/58870 (89.1%) rank=30720 nfree=0 step=11.6s total=362.6s
+    [IMPL B IN-CORE] col=32768/58870 (91.3%) rank=32768 nfree=0 step=9.7s total=372.3s
+    [IMPL B IN-CORE] col=34816/58870 (93.2%) rank=34816 nfree=0 step=9.3s total=381.6s
+    [IMPL B IN-CORE] col=36864/58870 (94.8%) rank=36864 nfree=0 step=7.5s total=389.1s
+    [IMPL B IN-CORE] col=38912/58870 (96.1%) rank=38912 nfree=0 step=6.8s total=396.0s
+    [IMPL B IN-CORE] col=40960/58870 (97.2%) rank=40960 nfree=0 step=5.6s total=401.6s
+    [IMPL B IN-CORE] col=43008/58870 (98.0%) rank=43008 nfree=0 step=5.1s total=406.7s
+    [IMPL B IN-CORE] col=45056/58870 (98.7%) rank=45056 nfree=0 step=3.8s total=410.5s
+    [IMPL B IN-CORE] col=47104/58870 (99.2%) rank=47104 nfree=0 step=3.0s total=413.5s
+    [IMPL B IN-CORE] col=49152/58870 (99.6%) rank=49152 nfree=0 step=2.3s total=415.8s
+    [IMPL B IN-CORE] col=51200/58870 (99.8%) rank=51200 nfree=0 step=1.8s total=417.6s
+    [IMPL B IN-CORE] col=53248/58870 (99.9%) rank=53248 nfree=0 step=1.2s total=418.8s
+    [IMPL B IN-CORE] col=55296/58870 (100.0%) rank=55296 nfree=0 step=0.7s total=419.5s
+    [IMPL B IN-CORE] col=57344/58870 (100.0%) rank=57344 nfree=0 step=0.4s total=419.9s
+    [IMPL B IN-CORE] col=58870/58870 (100.0%) rank=58869 nfree=1 step=0.1s total=420.1s
+  [RESULT B] m841_p37_B: rk=58869 / 58870, corank=1, ker_all_nd0_ok=1 | total=457.63s
+==================================================================================
+[STAGE m841_p61_B | IMPL B - 100% Pure-Int AVX2] m=841 (29^2) p=61 | seed_b=100 | D0_hash=f3d134c96704d2a2
+  prim_poly(deg 6): [18,3,15,19,19,27,1]
+  UNDECOMPOSED <p0>-reduced system: dims=59151x58870 | IN-CORE B=2048 (vpmaddwd 1-limb)
+  [IMPL B IN-CORE BUILD] 59151x58870 mod 61 (pure-int vpmaddwd, 1 B/elem, 3.48 GB RAM, B=2048)...
+  [IMPL B IN-CORE BUILD DONE] 18.51s
+    [IMPL B IN-CORE] col=2048/58870 (10.1%) rank=2048 nfree=0 step=38.7s total=38.7s
+    [IMPL B IN-CORE] col=4096/58870 (19.5%) rank=4096 nfree=0 step=35.3s total=74.0s
+    [IMPL B IN-CORE] col=6144/58870 (28.2%) rank=6144 nfree=0 step=33.7s total=107.7s
+    [IMPL B IN-CORE] col=8192/58870 (36.2%) rank=8192 nfree=0 step=33.4s total=141.1s
+    [IMPL B IN-CORE] col=10240/58870 (43.6%) rank=10240 nfree=0 step=29.5s total=170.6s
+    [IMPL B IN-CORE] col=12288/58870 (50.5%) rank=12288 nfree=0 step=26.5s total=197.2s
+    [IMPL B IN-CORE] col=14336/58870 (56.7%) rank=14336 nfree=0 step=25.5s total=222.7s
+    [IMPL B IN-CORE] col=16384/58870 (62.4%) rank=16384 nfree=0 step=22.1s total=244.8s
+    [IMPL B IN-CORE] col=18432/58870 (67.6%) rank=18432 nfree=0 step=21.7s total=266.6s
+    [IMPL B IN-CORE] col=20480/58870 (72.3%) rank=20480 nfree=0 step=19.6s total=286.2s
+    [IMPL B IN-CORE] col=22528/58870 (76.5%) rank=22528 nfree=0 step=17.5s total=303.7s
+    [IMPL B IN-CORE] col=24576/58870 (80.2%) rank=24576 nfree=0 step=16.6s total=320.3s
+    [IMPL B IN-CORE] col=26624/58870 (83.6%) rank=26624 nfree=0 step=14.6s total=334.9s
+    [IMPL B IN-CORE] col=28672/58870 (86.5%) rank=28672 nfree=0 step=12.4s total=347.3s
+    [IMPL B IN-CORE] col=30720/58870 (89.1%) rank=30720 nfree=0 step=11.6s total=358.9s
+    [IMPL B IN-CORE] col=32768/58870 (91.3%) rank=32768 nfree=0 step=9.8s total=368.7s
+    [IMPL B IN-CORE] col=34816/58870 (93.2%) rank=34816 nfree=0 step=9.0s total=377.7s
+    [IMPL B IN-CORE] col=36864/58870 (94.8%) rank=36864 nfree=0 step=7.7s total=385.4s
+    [IMPL B IN-CORE] col=38912/58870 (96.1%) rank=38912 nfree=0 step=6.6s total=392.0s
+    [IMPL B IN-CORE] col=40960/58870 (97.2%) rank=40960 nfree=0 step=5.5s total=397.6s
+    [IMPL B IN-CORE] col=43008/58870 (98.0%) rank=43008 nfree=0 step=4.9s total=402.5s
+    [IMPL B IN-CORE] col=45056/58870 (98.7%) rank=45056 nfree=0 step=3.8s total=406.3s
+    [IMPL B IN-CORE] col=47104/58870 (99.2%) rank=47104 nfree=0 step=3.2s total=409.5s
+    [IMPL B IN-CORE] col=49152/58870 (99.6%) rank=49152 nfree=0 step=2.5s total=412.0s
+    [IMPL B IN-CORE] col=51200/58870 (99.8%) rank=51200 nfree=0 step=1.7s total=413.8s
+    [IMPL B IN-CORE] col=53248/58870 (99.9%) rank=53248 nfree=0 step=1.3s total=415.0s
+    [IMPL B IN-CORE] col=55296/58870 (100.0%) rank=55296 nfree=0 step=0.7s total=415.8s
+    [IMPL B IN-CORE] col=57344/58870 (100.0%) rank=57344 nfree=0 step=0.4s total=416.2s
+    [IMPL B IN-CORE] col=58870/58870 (100.0%) rank=58869 nfree=1 step=0.1s total=416.3s
+  [RESULT B] m841_p61_B: rk=58869 / 58870, corank=1, ker_all_nd0_ok=1 | total=452.43s
+==================================================================================
+[STAGE m841_p313_B | IMPL B - 100% Pure-Int AVX2] m=841 (29^2) p=313 | seed_b=100 | D0_hash=f3d134c96704d2a2
+  prim_poly(deg 6): [18,3,15,19,19,27,1]
+  UNDECOMPOSED <p0>-reduced system: dims=59151x58870 | IN-CORE B=2048 (vpmaddwd 1-limb)
+  [IMPL B IN-CORE BUILD] 59151x58870 mod 313 (pure-int vpmaddwd, 2 B/elem, 6.96 GB RAM, B=2048)...
+  [IMPL B IN-CORE BUILD DONE] 20.00s
+    [IMPL B IN-CORE] col=2048/58870 (10.1%) rank=2048 nfree=0 step=39.2s total=39.2s
+    [IMPL B IN-CORE] col=4096/58870 (19.5%) rank=4096 nfree=0 step=36.7s total=75.9s
+    [IMPL B IN-CORE] col=6144/58870 (28.2%) rank=6144 nfree=0 step=37.5s total=113.4s
+    [IMPL B IN-CORE] col=8192/58870 (36.2%) rank=8192 nfree=0 step=32.3s total=145.8s
+    [IMPL B IN-CORE] col=10240/58870 (43.6%) rank=10240 nfree=0 step=31.7s total=177.5s
+    [IMPL B IN-CORE] col=12288/58870 (50.5%) rank=12288 nfree=0 step=27.6s total=205.0s
+    [IMPL B IN-CORE] col=14336/58870 (56.7%) rank=14336 nfree=0 step=25.3s total=230.3s
+    [IMPL B IN-CORE] col=16384/58870 (62.4%) rank=16384 nfree=0 step=23.6s total=253.9s
+    [IMPL B IN-CORE] col=18432/58870 (67.6%) rank=18432 nfree=0 step=20.9s total=274.8s
+    [IMPL B IN-CORE] col=20480/58870 (72.3%) rank=20480 nfree=0 step=19.7s total=294.5s
+    [IMPL B IN-CORE] col=22528/58870 (76.5%) rank=22528 nfree=0 step=17.8s total=312.3s
+    [IMPL B IN-CORE] col=24576/58870 (80.2%) rank=24576 nfree=0 step=17.4s total=329.7s
+    [IMPL B IN-CORE] col=26624/58870 (83.6%) rank=26624 nfree=0 step=16.0s total=345.7s
+    [IMPL B IN-CORE] col=28672/58870 (86.5%) rank=28672 nfree=0 step=15.1s total=360.7s
+    [IMPL B IN-CORE] col=30720/58870 (89.1%) rank=30720 nfree=0 step=12.8s total=373.5s
+    [IMPL B IN-CORE] col=32768/58870 (91.3%) rank=32768 nfree=0 step=11.7s total=385.3s
+    [IMPL B IN-CORE] col=34816/58870 (93.2%) rank=34816 nfree=0 step=14.2s total=399.5s
+    [IMPL B IN-CORE] col=36864/58870 (94.8%) rank=36864 nfree=0 step=9.8s total=409.2s
+    [IMPL B IN-CORE] col=38912/58870 (96.1%) rank=38912 nfree=0 step=8.6s total=417.8s
+    [IMPL B IN-CORE] col=40960/58870 (97.2%) rank=40960 nfree=0 step=6.9s total=424.7s
+    [IMPL B IN-CORE] col=43008/58870 (98.0%) rank=43008 nfree=0 step=4.7s total=429.5s
+    [IMPL B IN-CORE] col=45056/58870 (98.7%) rank=45056 nfree=0 step=4.0s total=433.5s
+    [IMPL B IN-CORE] col=47104/58870 (99.2%) rank=47104 nfree=0 step=3.7s total=437.2s
+    [IMPL B IN-CORE] col=49152/58870 (99.6%) rank=49152 nfree=0 step=2.9s total=440.1s
+    [IMPL B IN-CORE] col=51200/58870 (99.8%) rank=51200 nfree=0 step=2.5s total=442.6s
+    [IMPL B IN-CORE] col=53248/58870 (99.9%) rank=53248 nfree=0 step=2.3s total=444.9s
+    [IMPL B IN-CORE] col=55296/58870 (100.0%) rank=55296 nfree=0 step=2.0s total=446.9s
+    [IMPL B IN-CORE] col=57344/58870 (100.0%) rank=57344 nfree=0 step=1.8s total=448.7s
+    [IMPL B IN-CORE] col=58870/58870 (100.0%) rank=58869 nfree=1 step=1.2s total=449.9s
+  [RESULT B] m841_p313_B: rk=58869 / 58870, corank=1, ker_all_nd0_ok=1 | total=497.96s
+==================================================================================
+[STAGE m841_p37_vB | CROSS-VERIFY BY ENGINE B] ./ryzen7_out/certs/cert_m841_p37_A.bin
+  [BAER CROSS-CHECK] D0_1=3ea3cd37dc11e151 vs D0_2=f3d134c96704d2a2 (distinct=1, iso r=454807 g=0 ok=1)
+  [IMPL B IN-CORE BUILD] 58869x58869 mod 37 (pure-int vpmaddwd, 1 B/elem, 3.47 GB RAM, B=2048)...
+  [IMPL B IN-CORE BUILD DONE] 19.39s
+    [IMPL B IN-CORE] col=58869/58869 (100.0%) rank=58869 nfree=0 step=0.4s total=596.5s
+  [VERIFY-CERT B] m841_p37_vB: m=841 p=37 sub=58869x58869 => rk=58869 ker_all_rows=1 (NONSINGULAR CERTIFIED) [631.04s]
+==================================================================================
+[STAGE m841_p61_vB | CROSS-VERIFY BY ENGINE B] ./ryzen7_out/certs/cert_m841_p61_A.bin
+  [BAER CROSS-CHECK] D0_1=3ea3cd37dc11e151 vs D0_2=f3d134c96704d2a2 (distinct=1, iso r=454807 g=0 ok=1)
+  [IMPL B IN-CORE BUILD] 58869x58869 mod 61 (pure-int vpmaddwd, 1 B/elem, 3.47 GB RAM, B=2048)...
+  [IMPL B IN-CORE BUILD DONE] 19.21s
+    [IMPL B IN-CORE] col=58869/58869 (100.0%) rank=58869 nfree=0 step=0.4s total=602.6s
+  [VERIFY-CERT B] m841_p61_vB: m=841 p=61 sub=58869x58869 => rk=58869 ker_all_rows=1 (NONSINGULAR CERTIFIED) [638.01s]
+==================================================================================
+[STAGE m841_p313_vB | CROSS-VERIFY BY ENGINE B] ./ryzen7_out/certs/cert_m841_p313_A.bin
+  [BAER CROSS-CHECK] D0_1=3ea3cd37dc11e151 vs D0_2=f3d134c96704d2a2 (distinct=1, iso r=454807 g=0 ok=1)
+  [IMPL B IN-CORE BUILD] 58869x58869 mod 313 (pure-int vpmaddwd, 2 B/elem, 6.93 GB RAM, B=2048)...
+  [IMPL B IN-CORE BUILD DONE] 20.26s
+    [IMPL B IN-CORE] col=58869/58869 (100.0%) rank=58869 nfree=0 step=0.4s total=602.3s
+  [VERIFY-CERT B] m841_p313_vB: m=841 p=313 sub=58869x58869 => rk=58869 ker_all_rows=1 (NONSINGULAR CERTIFIED) [640.39s]
+==================================================================================
+p0_search (Algorithm 5.4) | m=841 (29^2) | q=707281 | V=500247120243 | v1=706441 | v2=708123
+  seed=0 | D0_hash=3ea3cd37dc11e151 | nY0=58870 | omega(v1)=3 (expected sols=4)
+  [CERT 0] mod 37 (37^1): active=58870, unit_QRs=57279 (rescaled=0)
+  [CERT 1] mod 61 (61^1): active=58870, unit_QRs=57905 (rescaled=0)
+  [CERT 2] mod 313 (313^1): active=58870, unit_QRs=58682 (rescaled=0)
+  [BITSET] n_dorb=58870, row_bits=354112 => 2.61 GB RAM
+    [FORCED COMPLETION VERIFIED] depth=7515/58870 -> ALL 58870 orbits exact-checked in parallel!
+    [SOL #1 FOUND] nodes=7516
+    [FORCED COMPLETION VERIFIED] depth=7515/58870 -> ALL 58870 orbits exact-checked in parallel!
+    [SOL #2 FOUND] nodes=14996
+    [FORCED COMPLETION VERIFIED] depth=7621/58870 -> ALL 58870 orbits exact-checked in parallel!
+    [SOL #3 FOUND] nodes=22589
+    [FORCED COMPLETION VERIFIED] depth=7621/58870 -> ALL 58870 orbits exact-checked in parallel!
+    [SOL #4 FOUND] nodes=30175
+  [SEARCH DONE] max|C_j|=4, forced=34/58870, nodes=30175, solutions=4 (expected 4) in 4650.65s
+  [SINGER O(q)] Built genuine trace-hyperplane Singer PDS over GF(29^12) (q+1=707282 pts, Baer=842) in 5.40s
+  [ALIGN] Genuine Singer Baer aligned to D0 via r=253811, g=0
+  [CHECK SOL #1/4]
+    [VERIFIED] EXACT Z_V SET-EQUALITY TO GENUINE SINGER + p0-FIXED VERIFIED | EXPLICIT Z_V EQUIV: M_mult=150712196270 (a_dil=73330, r=253811) T_shift=0 (g=0) [0.22s]
+  [CHECK SOL #2/4]
+    [VERIFIED] EXACT Z_V SET-EQUALITY TO GENUINE SINGER + p0-FIXED VERIFIED | EXPLICIT Z_V EQUIV: M_mult=363932280308 (a_dil=15425, r=253811) T_shift=0 (g=0) [0.20s]
+  [CHECK SOL #3/4]
+    [VERIFIED] EXACT Z_V SET-EQUALITY TO GENUINE SINGER + p0-FIXED VERIFIED | EXPLICIT Z_V EQUIV: M_mult=245353543343 (a_dil=226074, r=253811) T_shift=0 (g=0) [0.20s]
+  [CHECK SOL #4/4]
+    [VERIFIED] EXACT Z_V SET-EQUALITY TO GENUINE SINGER + p0-FIXED VERIFIED | EXPLICIT Z_V EQUIV: M_mult=458573627381 (a_dil=168169, r=253811) T_shift=0 (g=0) [0.20s]
+==> CERTIFIED (Algorithm 5.4 + Exact Z_V Singer Equiv): m=841 (q=707281), total=4656.98s
+==================================================================================
+p0_search (Algorithm 5.4) | m=841 (29^2) | q=707281 | V=500247120243 | v1=706441 | v2=708123
+  seed=100 | D0_hash=f3d134c96704d2a2 | nY0=58870 | omega(v1)=3 (expected sols=4)
+  [CERT 0] mod 37 (37^1): active=58870, unit_QRs=57279 (rescaled=0)
+  [CERT 1] mod 61 (61^1): active=58870, unit_QRs=57905 (rescaled=0)
+  [CERT 2] mod 313 (313^1): active=58870, unit_QRs=58682 (rescaled=0)
+  [BITSET] n_dorb=58870, row_bits=354112 => 2.61 GB RAM
+    [FORCED COMPLETION VERIFIED] depth=7549/58870 -> ALL 58870 orbits exact-checked in parallel!
+    [SOL #1 FOUND] nodes=7550
+    [FORCED COMPLETION VERIFIED] depth=7549/58870 -> ALL 58870 orbits exact-checked in parallel!
+    [SOL #2 FOUND] nodes=13505
+    [FORCED COMPLETION VERIFIED] depth=7549/58870 -> ALL 58870 orbits exact-checked in parallel!
+    [SOL #3 FOUND] nodes=21020
+    [FORCED COMPLETION VERIFIED] depth=7549/58870 -> ALL 58870 orbits exact-checked in parallel!
+    [SOL #4 FOUND] nodes=26975
+  [SEARCH DONE] max|C_j|=4, forced=34/58870, nodes=26975, solutions=4 (expected 4) in 4919.50s
+  [SINGER O(q)] Built genuine trace-hyperplane Singer PDS over GF(29^12) (q+1=707282 pts, Baer=842) in 3.56s
+  [ALIGN] Genuine Singer Baer aligned to D0 via r=378155, g=0
+  [CHECK SOL #1/4]
+    [VERIFIED] EXACT Z_V SET-EQUALITY TO GENUINE SINGER + p0-FIXED VERIFIED | EXPLICIT Z_V EQUIV: M_mult=36130229861 (a_dil=11357, r=378155) T_shift=0 (g=0) [0.22s]
+  [CHECK SOL #2/4]
+    [VERIFIED] EXACT Z_V SET-EQUALITY TO GENUINE SINGER + p0-FIXED VERIFIED | EXPLICIT Z_V EQUIV: M_mult=333574463519 (a_dil=87729, r=378155) T_shift=0 (g=0) [0.20s]
+  [CHECK SOL #3/4]
+    [VERIFIED] EXACT Z_V SET-EQUALITY TO GENUINE SINGER + p0-FIXED VERIFIED | EXPLICIT Z_V EQUIV: M_mult=454369625474 (a_dil=196653, r=378155) T_shift=0 (g=0) [0.20s]
+  [CHECK SOL #4/4]
+    [VERIFIED] EXACT Z_V SET-EQUALITY TO GENUINE SINGER + p0-FIXED VERIFIED | EXPLICIT Z_V EQUIV: M_mult=251566738889 (a_dil=273025, r=378155) T_shift=0 (g=0) [0.20s]
+==> CERTIFIED (Algorithm 5.4 + Exact Z_V Singer Equiv): m=841 (q=707281), total=4923.98s
+>>> ORDER m = 841 FULLY DOUBLE-CERTIFIED! <<<
+
+==================================================================================
+[STAGE m1369_p13_A | IMPL A - Exact Bounded BLAS] m=1369 (37^2) p=13 | seed=0 | D0_hash=c0a2e0d6e33d25fa
+  prim_poly(deg 6): [32,14,31,27,22,22,1]
+  mode=float32-sgemm (H=6, K_chunk=8192, max_sum=2.949e+05 < 2^23) | dims=156066x156066 | OOC B=4096
+  [DISK CHECK] need=12.18 GB (<= 150 GB cap), avail=149.32 GB
+  [OOC BUILD] 156066x156066 mod 13 (pack=1, 12.18 GB on disk, panel_B=4096)...
+  [OOC BUILD DONE] 161.90s
+  [OOC STEP] col=4096/156066 (7.7% work) rank=4096 nfree=0 step=1107.1s total=1107.1s
+  [OOC STEP] col=8192/156066 (14.9% work) rank=8192 nfree=0 step=1057.4s total=2164.5s
+  [OOC STEP] col=12288/156066 (21.8% work) rank=12288 nfree=0 step=1043.8s total=3208.3s
+  [OOC STEP] col=16384/156066 (28.3% work) rank=16384 nfree=0 step=967.8s total=4176.0s
+  [OOC STEP] col=20480/156066 (34.4% work) rank=20480 nfree=0 step=973.9s total=5150.0s
+  [OOC STEP] col=24576/156066 (40.2% work) rank=24576 nfree=0 step=832.5s total=5982.5s
+  [OOC STEP] col=28672/156066 (45.6% work) rank=28672 nfree=0 step=784.6s total=6767.1s
+  [OOC STEP] col=32768/156066 (50.7% work) rank=32768 nfree=0 step=724.0s total=7491.0s
+  [OOC STEP] col=36864/156066 (55.4% work) rank=36864 nfree=0 step=662.1s total=8153.2s
+  [OOC STEP] col=40960/156066 (59.9% work) rank=40960 nfree=0 step=599.0s total=8752.2s
+  [OOC STEP] col=45056/156066 (64.0% work) rank=45056 nfree=0 step=562.9s total=9315.1s
+  [OOC STEP] col=49152/156066 (67.9% work) rank=49152 nfree=0 step=513.6s total=9828.7s
+  [OOC STEP] col=53248/156066 (71.4% work) rank=53248 nfree=0 step=476.2s total=10304.9s
+  [OOC STEP] col=57344/156066 (74.7% work) rank=57344 nfree=0 step=447.2s total=10752.0s
+  [OOC STEP] col=61440/156066 (77.7% work) rank=61440 nfree=0 step=419.0s total=11171.0s
+  [OOC STEP] col=65536/156066 (80.5% work) rank=65536 nfree=0 step=484.0s total=11655.1s
+  [OOC STEP] col=69632/156066 (83.0% work) rank=69632 nfree=0 step=373.1s total=12028.1s
+  [OOC STEP] col=73728/156066 (85.3% work) rank=73728 nfree=0 step=339.4s total=12367.6s
+  [OOC STEP] col=77824/156066 (87.4% work) rank=77824 nfree=0 step=315.5s total=12683.0s
+  [OOC STEP] col=81920/156066 (89.3% work) rank=81920 nfree=0 step=290.6s total=12973.6s
+  [OOC STEP] col=86016/156066 (91.0% work) rank=86016 nfree=0 step=266.8s total=13240.4s
+  [OOC STEP] col=90112/156066 (92.5% work) rank=90112 nfree=0 step=238.5s total=13478.8s
+  [OOC STEP] col=94208/156066 (93.8% work) rank=94208 nfree=0 step=214.7s total=13693.6s
+  [OOC STEP] col=98304/156066 (94.9% work) rank=98304 nfree=0 step=194.3s total=13887.9s
+  [OOC STEP] col=102400/156066 (95.9% work) rank=102400 nfree=0 step=171.8s total=14059.7s
+  [OOC STEP] col=106496/156066 (96.8% work) rank=106496 nfree=0 step=156.3s total=14216.0s
+  [OOC STEP] col=110592/156066 (97.5% work) rank=110592 nfree=0 step=138.8s total=14354.8s
+  [OOC STEP] col=114688/156066 (98.1% work) rank=114688 nfree=0 step=122.7s total=14477.6s
+  [OOC STEP] col=118784/156066 (98.6% work) rank=118784 nfree=0 step=98.4s total=14575.9s
+  [OOC STEP] col=122880/156066 (99.0% work) rank=122880 nfree=0 step=81.3s total=14657.2s
+  [OOC STEP] col=126976/156066 (99.4% work) rank=126976 nfree=0 step=71.6s total=14728.9s
+  [OOC STEP] col=131072/156066 (99.6% work) rank=131072 nfree=0 step=59.4s total=14788.2s
+  [OOC STEP] col=135168/156066 (99.8% work) rank=135168 nfree=0 step=46.4s total=14834.6s
+  [OOC STEP] col=139264/156066 (99.9% work) rank=139264 nfree=0 step=37.9s total=14872.5s
+  [OOC STEP] col=143360/156066 (99.9% work) rank=143360 nfree=0 step=27.1s total=14899.6s
+  [OOC STEP] col=147456/156066 (100.0% work) rank=147456 nfree=0 step=19.5s total=14919.0s
+  [OOC STEP] col=151552/156066 (100.0% work) rank=151552 nfree=0 step=12.2s total=14931.2s
+  [OOC STEP] col=155648/156066 (100.0% work) rank=155648 nfree=0 step=4.9s total=14936.1s
+  [OOC STEP] col=156066/156066 (100.0% work) rank=156065 nfree=1 step=0.0s total=14936.1s
+  [OOC BACKSUB] kernel extracted in 138.77s
+  [RESULT A] m1369_p13_A: rk=156065 / 156066, corank=1, ker_all_nd0_ok=1 | bld=161.90s elm=14936.12s total=15330.06s
+==================================================================================
+[STAGE m1369_p13_B | IMPL B - 100% Pure-Int AVX2] m=1369 (37^2) p=13 | seed_b=100 | D0_hash=7c267a5b199993d8
+  prim_poly(deg 6): [17,30,5,21,30,26,1]
+  UNDECOMPOSED <p0>-reduced system: dims=156523x156066 | OOC B=4096 (vpmaddwd 1-limb)
+  [DISK CHECK] need=12.21 GB (<= 150 GB cap), avail=149.32 GB
+  [IMPL B OOC BUILD] 156523x156066 mod 13 (pure-int vpmaddwd, pack=1, 12.21 GB, B=4096)...
+  [IMPL B BUILD DONE] 255.90s
+  [IMPL B STEP] col=4096/156066 (7.7%) rank=4096 nfree=0 step=709.1s total=709.1s
+  [IMPL B STEP] col=8192/156066 (14.9%) rank=8192 nfree=0 step=747.8s total=1456.8s
+  [IMPL B STEP] col=12288/156066 (21.8%) rank=12288 nfree=0 step=666.0s total=2122.8s
+  [IMPL B STEP] col=16384/156066 (28.3%) rank=16384 nfree=0 step=585.6s total=2708.4s
+  [IMPL B STEP] col=20480/156066 (34.4%) rank=20480 nfree=0 step=544.2s total=3252.6s
+  [IMPL B STEP] col=24576/156066 (40.2%) rank=24576 nfree=0 step=509.2s total=3761.8s
+  [IMPL B STEP] col=28672/156066 (45.6%) rank=28672 nfree=0 step=480.0s total=4241.8s
+  [IMPL B STEP] col=32768/156066 (50.7%) rank=32768 nfree=0 step=453.9s total=4695.7s
+  [IMPL B STEP] col=36864/156066 (55.4%) rank=36864 nfree=0 step=416.7s total=5112.4s
+  [IMPL B STEP] col=40960/156066 (59.9%) rank=40960 nfree=0 step=385.2s total=5497.6s
+  [IMPL B STEP] col=45056/156066 (64.0%) rank=45056 nfree=0 step=362.3s total=5859.9s
+  [IMPL B STEP] col=49152/156066 (67.9%) rank=49152 nfree=0 step=339.6s total=6199.5s
+  [IMPL B STEP] col=53248/156066 (71.4%) rank=53248 nfree=0 step=318.1s total=6517.6s
+  [IMPL B STEP] col=57344/156066 (74.7%) rank=57344 nfree=0 step=297.7s total=6815.3s
+  [IMPL B STEP] col=61440/156066 (77.7%) rank=61440 nfree=0 step=281.5s total=7096.7s
+  [IMPL B STEP] col=65536/156066 (80.5%) rank=65536 nfree=0 step=262.1s total=7358.9s
+  [IMPL B STEP] col=69632/156066 (83.0%) rank=69632 nfree=0 step=242.8s total=7601.7s
+  [IMPL B STEP] col=73728/156066 (85.3%) rank=73728 nfree=0 step=226.2s total=7827.9s
+  [IMPL B STEP] col=77824/156066 (87.4%) rank=77824 nfree=0 step=211.8s total=8039.7s
+  [IMPL B STEP] col=81920/156066 (89.3%) rank=81920 nfree=0 step=195.3s total=8235.0s
+  [IMPL B STEP] col=86016/156066 (91.0%) rank=86016 nfree=0 step=178.7s total=8413.7s
+  [IMPL B STEP] col=90112/156066 (92.5%) rank=90112 nfree=0 step=160.6s total=8574.2s
+  [IMPL B STEP] col=94208/156066 (93.8%) rank=94208 nfree=0 step=144.2s total=8718.5s
+  [IMPL B STEP] col=98304/156066 (94.9%) rank=98304 nfree=0 step=129.3s total=8847.8s
+  [IMPL B STEP] col=102400/156066 (95.9%) rank=102400 nfree=0 step=114.9s total=8962.7s
+  [IMPL B STEP] col=106496/156066 (96.8%) rank=106496 nfree=0 step=103.0s total=9065.7s
+  [IMPL B STEP] col=110592/156066 (97.5%) rank=110592 nfree=0 step=91.9s total=9157.6s
+  [IMPL B STEP] col=114688/156066 (98.1%) rank=114688 nfree=0 step=82.9s total=9240.5s
+  [IMPL B STEP] col=118784/156066 (98.6%) rank=118784 nfree=0 step=71.4s total=9311.9s
+  [IMPL B STEP] col=122880/156066 (99.0%) rank=122880 nfree=0 step=50.1s total=9362.0s
+  [IMPL B STEP] col=126976/156066 (99.4%) rank=126976 nfree=0 step=38.9s total=9400.9s
+  [IMPL B STEP] col=131072/156066 (99.6%) rank=131072 nfree=0 step=32.3s total=9433.2s
+  [IMPL B STEP] col=135168/156066 (99.8%) rank=135168 nfree=0 step=26.2s total=9459.4s
+  [IMPL B STEP] col=139264/156066 (99.9%) rank=139264 nfree=0 step=20.9s total=9480.3s
+  [IMPL B STEP] col=143360/156066 (99.9%) rank=143360 nfree=0 step=16.0s total=9496.3s
+  [IMPL B STEP] col=147456/156066 (100.0%) rank=147456 nfree=0 step=11.8s total=9508.1s
+  [IMPL B STEP] col=151552/156066 (100.0%) rank=151552 nfree=0 step=8.0s total=9516.1s
+  [IMPL B STEP] col=155648/156066 (100.0%) rank=155648 nfree=0 step=3.9s total=9520.0s
+  [IMPL B STEP] col=156066/156066 (100.0%) rank=156065 nfree=1 step=0.0s total=9520.0s
+  [RESULT B] m1369_p13_B: rk=156065 / 156066, corank=1, ker_all_nd0_ok=1 | total=10006.38s
+==================================================================================
+[STAGE m1369_p13_vA | CROSS-VERIFY BY ENGINE A] ./ryzen7_out/certs/cert_m1369_p13_B.bin
+  [BAER CROSS-CHECK] D0_1=7c267a5b199993d8 vs D0_2=c0a2e0d6e33d25fa (distinct=1, iso r=1873685 g=0 ok=1)
+  [DISK CHECK] need=12.18 GB (<= 150 GB cap), avail=149.31 GB
+  [OOC BUILD] 156065x156065 mod 13 (pack=1, 12.18 GB on disk, panel_B=4096)...
+  [OOC BUILD DONE] 207.61s
+  [OOC STEP] col=61440/156065 (77.7% work) rank=61440 nfree=0 step=422.9s total=10589.6s
+  [OOC RESUME] dir=./ryzen7_out/ooc_m1369_p13_vA next_col=61440/156065 rank=61440 nfree=0 prev_elim=10589.6s
+  [OOC STEP] col=156065/156065 (100.0% work) rank=156065 nfree=0 step=0.0s total=14353.7s
+  [VERIFY-CERT A] m1369_p13_vA: m=1369 p=13 sub=156065x156065 => rk=156065 ker_all_rows=1 (NONSINGULAR CERTIFIED) [3865.41s post-resume; 14353.7s total elim]
+>>> m = 1369 (p = 13) FULLY DOUBLE-CERTIFIED! <<<
+
+==================================================================================
+[STAGE m1369_p144061_B | IMPL B - 100% Pure-Int AVX2] m=1369 (37^2) p=144061 | seed_b=100 | D0_hash=7c267a5b199993d8
+  prim_poly(deg 6): [17,30,5,21,30,26,1]
+  UNDECOMPOSED <p0>-reduced system: dims=156523x156066 | OOC B=4096 (Karatsuba-1024 vpmaddwd)
+  [DISK CHECK] need=54.96 GB (<= 150 GB cap), avail=149.31 GB
+  [IMPL B OOC BUILD] 156523x156066 mod 144061 (pure-int Karatsuba-1024 vpmaddwd, pack=3, 54.96 GB, B=4096)...
+  [IMPL B BUILD DONE] 257.19s
+  [IMPL B STEP] col=4096/156066 (7.7%) rank=4096 nfree=0 step=1654.7s total=1654.7s
+  [IMPL B STEP] col=8192/156066 (14.9%) rank=8192 nfree=0 step=1580.6s total=3235.2s
+  [IMPL B STEP] col=12288/156066 (21.8%) rank=12288 nfree=0 step=1506.1s total=4741.3s
+  [IMPL B STEP] col=16384/156066 (28.3%) rank=16384 nfree=0 step=1434.5s total=6175.8s
+  [IMPL B STEP] col=20480/156066 (34.4%) rank=20480 nfree=0 step=1365.5s total=7541.3s
+  [IMPL B STEP] col=24576/156066 (40.2%) rank=24576 nfree=0 step=1288.6s total=8829.9s
+  [IMPL B STEP] col=28672/156066 (45.6%) rank=28672 nfree=0 step=1226.2s total=10056.1s
+  [IMPL B STEP] col=32768/156066 (50.7%) rank=32768 nfree=0 step=1157.1s total=11213.2s
+  [IMPL B STEP] col=36864/156066 (55.4%) rank=36864 nfree=0 step=1097.7s total=12311.0s
+  [IMPL B STEP] col=40960/156066 (59.9%) rank=40960 nfree=0 step=1029.0s total=13340.0s
+  [IMPL B STEP] col=45056/156066 (64.0%) rank=45056 nfree=0 step=968.4s total=14308.3s
+  [IMPL B STEP] col=49152/156066 (67.9%) rank=49152 nfree=0 step=906.5s total=15214.8s
+  [IMPL B STEP] col=53248/156066 (71.4%) rank=53248 nfree=0 step=849.6s total=16064.4s
+  [IMPL B STEP] col=57344/156066 (74.7%) rank=57344 nfree=0 step=794.7s total=16859.1s
+  [IMPL B STEP] col=61440/156066 (77.7%) rank=61440 nfree=0 step=742.9s total=17602.0s
+  [IMPL B STEP] col=65536/156066 (80.5%) rank=65536 nfree=0 step=690.7s total=18292.7s
+  [IMPL B STEP] col=69632/156066 (83.0%) rank=69632 nfree=0 step=645.8s total=18938.5s
+  [IMPL B STEP] col=73728/156066 (85.3%) rank=73728 nfree=0 step=597.2s total=19535.7s
+  [IMPL B STEP] col=77824/156066 (87.4%) rank=77824 nfree=0 step=556.8s total=20092.5s
+  [IMPL B STEP] col=81920/156066 (89.3%) rank=81920 nfree=0 step=512.7s total=20605.2s
+  [IMPL B STEP] col=86016/156066 (91.0%) rank=86016 nfree=0 step=468.3s total=21073.5s
+  [IMPL B STEP] col=90112/156066 (92.5%) rank=90112 nfree=0 step=426.5s total=21499.9s
+  [IMPL B STEP] col=94208/156066 (93.8%) rank=94208 nfree=0 step=383.9s total=21883.9s
+  [IMPL B STEP] col=98304/156066 (94.9%) rank=98304 nfree=0 step=345.7s total=22229.6s
+  [IMPL B STEP] col=102400/156066 (95.9%) rank=102400 nfree=0 step=309.5s total=22539.1s
+  [IMPL B STEP] col=106496/156066 (96.8%) rank=106496 nfree=0 step=278.4s total=22817.4s
+  [IMPL B STEP] col=110592/156066 (97.5%) rank=110592 nfree=0 step=246.4s total=23063.8s
+  [IMPL B STEP] col=114688/156066 (98.1%) rank=114688 nfree=0 step=214.2s total=23278.0s
+  [IMPL B STEP] col=118784/156066 (98.6%) rank=118784 nfree=0 step=185.0s total=23463.0s
+  [IMPL B STEP] col=122880/156066 (99.0%) rank=122880 nfree=0 step=157.1s total=23620.1s
+  [IMPL B STEP] col=126976/156066 (99.4%) rank=126976 nfree=0 step=131.6s total=23751.7s
+  [IMPL B STEP] col=131072/156066 (99.6%) rank=131072 nfree=0 step=107.5s total=23859.3s
+  [IMPL B STEP] col=135168/156066 (99.8%) rank=135168 nfree=0 step=85.0s total=23944.3s
+  [IMPL B STEP] col=139264/156066 (99.9%) rank=139264 nfree=0 step=57.2s total=24001.5s
+  [IMPL B STEP] col=143360/156066 (99.9%) rank=143360 nfree=0 step=31.9s total=24033.4s
+  [IMPL B STEP] col=147456/156066 (100.0%) rank=147456 nfree=0 step=20.6s total=24054.1s
+  [IMPL B STEP] col=151552/156066 (100.0%) rank=151552 nfree=0 step=12.8s total=24066.8s
+  [IMPL B STEP] col=155648/156066 (100.0%) rank=155648 nfree=0 step=5.7s total=24072.5s
+  [IMPL B STEP] col=156066/156066 (100.0%) rank=156065 nfree=1 step=0.0s total=24072.5s
+  [RESULT B] m1369_p144061_B: rk=156065 / 156066, corank=1, ker_all_nd0_ok=1 | total=24707.67s
+==================================================================================
+[STAGE m1369_p144061_vA | CROSS-VERIFY BY ENGINE A] ./ryzen7_out/certs/cert_m1369_p144061_B.bin
+  [BAER CROSS-CHECK] D0_1=7c267a5b199993d8 vs D0_2=c0a2e0d6e33d25fa (distinct=1, iso r=1873685 g=0 ok=1)
+  [DISK CHECK] need=54.80 GB (<= 150 GB cap), avail=149.31 GB
+  [OOC BUILD] 156065x156065 mod 144061 (pack=3, 54.80 GB on disk, panel_B=4096)...
+  [OOC BUILD DONE] 822.13s
+  [OOC STEP] col=77824/156065 (87.4% work) rank=77824 nfree=0 step=603.5s total=22025.2s
+  [OOC RESUME] dir=./ryzen7_out/ooc_m1369_p144061_vA next_col=77824/156065 rank=77824 nfree=0 prev_elim=22025.2s
+  [OOC STEP] col=156065/156065 (100.0% work) rank=156065 nfree=0 step=0.0s total=26361.2s
+  [VERIFY-CERT A] m1369_p144061_vA: m=1369 p=144061 sub=156065x156065 => rk=156065 ker_all_rows=1 (NONSINGULAR CERTIFIED) [4443.19s post-resume; 26361.2s total elim]
+>>> m = 1369 (p = 144,061: Engine B + Engine A cross-verify) DONE! <<<
+==================================================================================
+ALL REQUESTED ORDERS FULLY DOUBLE-CERTIFIED!
+==================================================================================
