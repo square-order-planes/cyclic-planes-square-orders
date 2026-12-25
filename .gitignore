@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+computations/implementation-b/output/
+lean/_build/
+*.aux
+*.log
+!results/**/*.log
+!computations/implementation-a/archived-logs/*.log
+*.out
+*.toc

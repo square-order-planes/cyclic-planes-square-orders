@@ -1,0 +1,60 @@
+[
+ {
+  "mod_3^1": {
+   "p": 3,
+   "e": 1,
+   "n_unknowns": 136,
+   "rows": 443,
+   "rank_mod_p": 136,
+   "kernel_orders": [],
+   "rhs_mod_M": 2,
+   "affine_solutions": 1,
+   "square_admissible": 1
+  },
+  "mod_7^1": {
+   "p": 7,
+   "e": 1,
+   "n_unknowns": 136,
+   "rows": 443,
+   "rank_mod_p": 135,
+   "kernel_orders": [
+    7
+   ],
+   "rhs_mod_M": 0,
+   "all_coords_square": true,
+   "n_zero_mod_p": 19
+  },
+  "mod_13^1": {
+   "p": 13,
+   "e": 1,
+   "n_unknowns": 136,
+   "rows": 443,
+   "rank_mod_p": 135,
+   "kernel_orders": [
+    13
+   ],
+   "rhs_mod_M": 0,
+   "all_coords_square": true,
+   "n_zero_mod_p": 10
+  },
+  "m": 17,
+  "v1": 273,
+  "v2": 307,
+  "V": 83811,
+  "nY": 45,
+  "v1_factors": {
+   "3": 1,
+   "7": 1,
+   "13": 1
+  },
+  "singer_satisfies_system": true,
+  "nodes": 164,
+  "n_solutions": 4,
+  "distinct_solutions": 4,
+  "all_pds": true,
+  "all_singer_equivalent": true,
+  "singer_normal_form_found": true,
+  "expected_count_2^(omega-1)": 4,
+  "seconds": 0.4
+ }
+]

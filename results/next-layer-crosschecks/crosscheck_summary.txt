@@ -1,0 +1,19 @@
+Cross-checks of the larger orders by Implementations A and B
+=============================================================
+
+Both implementations were run unchanged (Implementation A with a raised Python
+recursion limit for m = 81), on the full <m>-equivariant system, i.e. without the
+<p0>-reduction used by Implementation C. Each output was checked to be a planar
+difference set of order m^2 by counting all V - 1 differences and found to be
+equivalent to the Singer difference set.
+
+Implementation A (computations/implementation-a/certify_squares.py), RESULT lines:
+RESULT {"m": 49, "q": 2401, "V": 5767203, "v1": 2353, "v2": 2451, "facs": {"13": 1, "181": 1}, "nY": 392, "nd": 408, "lin_s": 3.5204408168792725, "bt_s": 17.8295636177063, "nodes": 837, "n_sols": 2, "hits_01311": 0, "tot_s": 54.68507695198059}
+RESULT {"m": 64, "q": 4096, "V": 16781313, "v1": 4033, "v2": 4161, "facs": {"37": 1, "109": 1}, "nY": 672, "nd": 693, "lin_s": 34.291054487228394, "bt_s": 1505.1755719184875, "nodes": 2423, "n_sols": 2, "hits_01311": 0, "tot_s": 1736.4573409557343}
+RESULT {"m": 81, "q": 6561, "V": 43053283, "v1": 6481, "v2": 6643, "facs": {"6481": 1}, "nY": 1080, "nd": 1107, "lin_s": 118.088374376297, "bt_s": 68.17586469650269, "nodes": 1081, "n_sols": 1, "hits_01311": 0, "tot_s": 450.2316725254059}
+
+Implementation B (computations/implementation-b/indep_certify.py):
+m = 64: {'m': 64, 'v1': 4033, 'v2': 4161, 'V': 16781313, 'v1_factors': {'37': 1, '109': 1}, 'nY': 672, 'nodes': 1321, 'n_solutions': 2, 'all_pds': True, 'all_singer_equivalent': True, 'singer_normal_form_found': True, 'expected_count_2^(omega-1)': 2, 'candidate_size_histogram': [{'1': 24, '2': 648}], 'seconds': 50.72, 'mod_37^1': ([37], 54, None), 'mod_109^1': ([109], 18, None)}
+m = 49: two runs with different random seeds; each: L_13 and L_181 free of rank one,
+        753 search nodes, 2 solutions, both planar and equivalent to the Singer set,
+        Singer normal form found among them (summary of both runs).

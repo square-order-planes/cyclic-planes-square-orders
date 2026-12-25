@@ -1,0 +1,171 @@
+
+============================================================================
+CERTIFYING q = 5^2 = 25 (p0=5, r0=1) | V = 651 = 21 * 31 | v1 = 3 * 7
+============================================================================
+  [STEP 2] Second-moment linear algebra (5x3) solved in 0.000s! Exact x(y)^2 mod 21 pinned!
+  [STEP 3] Candidate counts per codomain orbit: {1: 1, 2: 2}
+  [STEP 4] Exact backtrack finished in 0.000s (6 nodes): found 2 solutions (expected 2 from residual sign symmetry)!
+  [STEP 5] ALL 2 solutions independently verified as genuine PDSs in Z_651 and 100% Singer PG(2,25)! (0.01s)
+  [STEP 6] Exhaustive {0,1,3,11} check in Singer PG(2,25): 0 hits (0.00s)
+  >>> RESULT q=25=5^2: HALL'S CONJECTURE PROVED! Total time: 0.01s <<<
+
+============================================================================
+CERTIFYING q = 7^2 = 49 (p0=7, r0=1) | V = 2,451 = 43 * 57 | v1 = 43
+============================================================================
+  [STEP 2] Second-moment linear algebra (9x7) solved in 0.000s! Exact x(y)^2 mod 43 pinned!
+  [STEP 3] Candidate counts per codomain orbit: {1: 7}
+  [STEP 4] Exact backtrack finished in 0.000s (8 nodes): found 1 solutions (expected 1 from residual sign symmetry)!
+  [STEP 5] ALL 1 solutions independently verified as genuine PDSs in Z_2,451 and 100% Singer PG(2,49)! (0.01s)
+  [STEP 6] Exhaustive {0,1,3,11} check in Singer PG(2,49): 0 hits (0.00s)
+  >>> RESULT q=49=7^2: HALL'S CONJECTURE PROVED! Total time: 0.01s <<<
+
+============================================================================
+CERTIFYING q = 9^2 = 81 (p0=3, r0=2) | V = 6,643 = 73 * 91 | v1 = 73
+============================================================================
+  [STEP 2] Second-moment linear algebra (15x12) solved in 0.000s! Exact x(y)^2 mod 73 pinned!
+  [STEP 3] Candidate counts per codomain orbit: {1: 12}
+  [STEP 4] Exact backtrack finished in 0.001s (13 nodes): found 1 solutions (expected 1 from residual sign symmetry)!
+  [STEP 5] ALL 1 solutions independently verified as genuine PDSs in Z_6,643 and 100% Singer PG(2,81)! (0.03s)
+  [STEP 6] Exhaustive {0,1,3,11} check in Singer PG(2,81): 0 hits (0.00s)
+  >>> RESULT q=81=9^2: HALL'S CONJECTURE PROVED! Total time: 0.03s <<<
+
+============================================================================
+CERTIFYING q = 11^2 = 121 (p0=11, r0=1) | V = 14,763 = 111 * 133 | v1 = 3 * 37
+============================================================================
+  [STEP 2] Second-moment linear algebra (22x18) solved in 0.002s! Exact x(y)^2 mod 111 pinned!
+  [STEP 3] Candidate counts per codomain orbit: {1: 6, 2: 12}
+  [STEP 4] Exact backtrack finished in 0.005s (31 nodes): found 2 solutions (expected 2 from residual sign symmetry)!
+  [STEP 5] ALL 2 solutions independently verified as genuine PDSs in Z_14,763 and 100% Singer PG(2,121)! (0.02s)
+  [STEP 6] Exhaustive {0,1,3,11} check in Singer PG(2,121): 0 hits (0.00s)
+  >>> RESULT q=121=11^2: HALL'S CONJECTURE PROVED! Total time: 0.03s <<<
+
+============================================================================
+CERTIFYING q = 13^2 = 169 (p0=13, r0=1) | V = 28,731 = 157 * 183 | v1 = 157
+============================================================================
+  [STEP 2] Second-moment linear algebra (30x26) solved in 0.001s! Exact x(y)^2 mod 157 pinned!
+  [STEP 3] Candidate counts per codomain orbit: {1: 26}
+  [STEP 4] Exact backtrack finished in 0.006s (27 nodes): found 1 solutions (expected 1 from residual sign symmetry)!
+  [STEP 5] ALL 1 solutions independently verified as genuine PDSs in Z_28,731 and 100% Singer PG(2,169)! (0.04s)
+  [STEP 6] Exhaustive {0,1,3,11} check in Singer PG(2,169): 0 hits (0.00s)
+  >>> RESULT q=169=13^2: HALL'S CONJECTURE PROVED! Total time: 0.05s <<<
+
+============================================================================
+CERTIFYING q = 16^2 = 256 (p0=2, r0=4) | V = 65,793 = 241 * 273 | v1 = 241
+============================================================================
+  [STEP 2] Second-moment linear algebra (45x40) solved in 0.002s! Exact x(y)^2 mod 241 pinned!
+  [STEP 3] Candidate counts per codomain orbit: {1: 40}
+  [STEP 4] Exact backtrack finished in 0.015s (41 nodes): found 1 solutions (expected 1 from residual sign symmetry)!
+  [STEP 5] ALL 1 solutions independently verified as genuine PDSs in Z_65,793 and 100% Singer PG(2,256)! (0.24s)
+  [STEP 6] Exhaustive {0,1,3,11} check in Singer PG(2,256): 0 hits (0.01s)
+  >>> RESULT q=256=16^2: HALL'S CONJECTURE PROVED! Total time: 0.27s <<<
+
+============================================================================
+CERTIFYING q = 17^2 = 289 (p0=17, r0=1) | V = 83,811 = 273 * 307 | v1 = 3 * 7 * 13
+============================================================================
+  [STEP 2] Second-moment linear algebra (51x45) solved in 0.007s! Exact x(y)^2 mod 273 pinned!
+  [STEP 3] Candidate counts per codomain orbit: {1: 3, 2: 18, 4: 24}
+  [STEP 4] Exact backtrack finished in 0.076s (158 nodes): found 4 solutions (expected 4 from residual sign symmetry)!
+  [STEP 5] ALL 4 solutions independently verified as genuine PDSs in Z_83,811 and 100% Singer PG(2,289)! (0.12s)
+  [STEP 6] Exhaustive {0,1,3,11} check in Singer PG(2,289): 0 hits (0.01s)
+  >>> RESULT q=289=17^2: HALL'S CONJECTURE PROVED! Total time: 0.21s <<<
+
+============================================================================
+CERTIFYING q = 19^2 = 361 (p0=19, r0=1) | V = 130,683 = 343 * 381 | v1 = 7^3
+============================================================================
+  [STEP 2] Second-moment linear algebra (63x57) solved in 0.012s! Exact x(y)^2 mod 343 pinned!
+  [STEP 3] Candidate counts per codomain orbit: {1: 49, 3: 1, 7: 7}
+  [STEP 4] Exact backtrack finished in 0.037s (58 nodes): found 1 solutions (expected 1 from residual sign symmetry)!
+  [STEP 5] ALL 1 solutions independently verified as genuine PDSs in Z_130,683 and 100% Singer PG(2,361)! (0.17s)
+  [STEP 6] Exhaustive {0,1,3,11} check in Singer PG(2,361): 0 hits (0.01s)
+  >>> RESULT q=361=19^2: HALL'S CONJECTURE PROVED! Total time: 0.23s <<<
+
+============================================================================
+CERTIFYING q = 23^2 = 529 (p0=23, r0=1) | V = 280,371 = 507 * 553 | v1 = 3 * 13^2
+============================================================================
+  [STEP 2] Second-moment linear algebra (92x84) solved in 0.042s! Exact x(y)^2 mod 507 pinned!
+  [STEP 3] Candidate counts per codomain orbit: {1: 26, 2: 52, 6: 2, 12: 4}
+  [STEP 4] Exact backtrack finished in 0.153s (143 nodes): found 2 solutions (expected 2 from residual sign symmetry)!
+  [STEP 5] ALL 2 solutions independently verified as genuine PDSs in Z_280,371 and 100% Singer PG(2,529)! (0.37s)
+  [STEP 6] Exhaustive {0,1,3,11} check in Singer PG(2,529): 0 hits (0.02s)
+  >>> RESULT q=529=23^2: HALL'S CONJECTURE PROVED! Total time: 0.59s <<<
+
+============================================================================
+CERTIFYING q = 25^2 = 625 (p0=5, r0=2) | V = 391,251 = 601 * 651 | v1 = 601
+============================================================================
+  [STEP 2] Second-moment linear algebra (108x100) solved in 0.039s! Exact x(y)^2 mod 601 pinned!
+  [STEP 3] Candidate counts per codomain orbit: {1: 100}
+  [STEP 4] Exact backtrack finished in 0.112s (101 nodes): found 1 solutions (expected 1 from residual sign symmetry)!
+  [STEP 5] ALL 1 solutions independently verified as genuine PDSs in Z_391,251 and 100% Singer PG(2,625)! (0.77s)
+  [STEP 6] Exhaustive {0,1,3,11} check in Singer PG(2,625): 0 hits (0.03s)
+  >>> RESULT q=625=25^2: HALL'S CONJECTURE PROVED! Total time: 0.96s <<<
+
+============================================================================
+CERTIFYING q = 27^2 = 729 (p0=3, r0=3) | V = 532,171 = 703 * 757 | v1 = 19 * 37
+============================================================================
+  [STEP 2] Second-moment linear algebra (126x117) solved in 0.088s! Exact x(y)^2 mod 703 pinned!
+  [STEP 3] Candidate counts per codomain orbit: {1: 9, 2: 108}
+  [STEP 4] Exact backtrack finished in 0.365s (234 nodes): found 2 solutions (expected 2 from residual sign symmetry)!
+  [STEP 5] ALL 2 solutions independently verified as genuine PDSs in Z_532,171 and 100% Singer PG(2,729)! (1.42s)
+  [STEP 6] Exhaustive {0,1,3,11} check in Singer PG(2,729): 0 hits (0.05s)
+  >>> RESULT q=729=27^2: HALL'S CONJECTURE PROVED! Total time: 1.93s <<<
+
+============================================================================
+CERTIFYING q = 29^2 = 841 (p0=29, r0=1) | V = 708,123 = 813 * 871 | v1 = 3 * 271
+============================================================================
+  [STEP 2] Second-moment linear algebra (145x135) solved in 0.106s! Exact x(y)^2 mod 813 pinned!
+  [STEP 3] Candidate counts per codomain orbit: {1: 45, 2: 90}
+  [STEP 4] Exact backtrack finished in 0.457s (226 nodes): found 2 solutions (expected 2 from residual sign symmetry)!
+  [STEP 5] ALL 2 solutions independently verified as genuine PDSs in Z_708,123 and 100% Singer PG(2,841)! (0.99s)
+  [STEP 6] Exhaustive {0,1,3,11} check in Singer PG(2,841): 0 hits (0.06s)
+  >>> RESULT q=841=29^2: HALL'S CONJECTURE PROVED! Total time: 1.62s <<<
+
+============================================================================
+CERTIFYING q = 31^2 = 961 (p0=31, r0=1) | V = 924,483 = 931 * 993 | v1 = 7^2 * 19
+============================================================================
+  [STEP 2] Second-moment linear algebra (165x155) solved in 0.263s! Exact x(y)^2 mod 931 pinned!
+  [STEP 3] Candidate counts per codomain orbit: {1: 7, 2: 126, 3: 1, 7: 21}
+  [STEP 4] Exact backtrack finished in 0.768s (332 nodes): found 2 solutions (expected 2 from residual sign symmetry)!
+  [STEP 5] ALL 2 solutions independently verified as genuine PDSs in Z_924,483 and 100% Singer PG(2,961)! (1.32s)
+  [STEP 6] Exhaustive {0,1,3,11} check in Singer PG(2,961): 0 hits (0.08s)
+  >>> RESULT q=961=31^2: HALL'S CONJECTURE PROVED! Total time: 2.45s <<<
+
+============================================================================
+CERTIFYING q = 32^2 = 1024 (p0=2, r0=5) | V = 1,049,601 = 993 * 1057 | v1 = 3 * 331
+============================================================================
+  [STEP 2] Second-moment linear algebra (176x165) solved in 0.197s! Exact x(y)^2 mod 993 pinned!
+  [STEP 3] Candidate counts per codomain orbit: {1: 55, 2: 110}
+  [STEP 4] Exact backtrack finished in 0.815s (276 nodes): found 2 solutions (expected 2 from residual sign symmetry)!
+  [STEP 5] ALL 2 solutions independently verified as genuine PDSs in Z_1,049,601 and 100% Singer PG(2,1024)! (4.32s)
+  [STEP 6] Exhaustive {0,1,3,11} check in Singer PG(2,1024): 0 hits (0.10s)
+  >>> RESULT q=1024=32^2: HALL'S CONJECTURE PROVED! Total time: 5.45s <<<
+
+============================================================================
+CERTIFYING q = 37^2 = 1369 (p0=37, r0=1) | V = 1,875,531 = 1333 * 1407 | v1 = 31 * 43
+============================================================================
+  [STEP 2] Second-moment linear algebra (234x222) solved in 0.602s! Exact x(y)^2 mod 1333 pinned!
+  [STEP 3] Candidate counts per codomain orbit: {1: 12, 2: 210}
+  [STEP 4] Exact backtrack finished in 1.842s (533 nodes): found 2 solutions (expected 2 from residual sign symmetry)!
+  [STEP 5] ALL 2 solutions independently verified as genuine PDSs in Z_1,875,531 and 100% Singer PG(2,1369)! (2.64s)
+  [STEP 6] Exhaustive {0,1,3,11} check in Singer PG(2,1369): 0 hits (0.16s)
+  >>> RESULT q=1369=37^2: HALL'S CONJECTURE PROVED! Total time: 5.26s <<<
+
+===============================================================================================
+SUMMARY TABLE — COMPLETE CLASSIFICATION OF CYCLIC PLANES OF SQUARE ORDER q = m^2
+===============================================================================================
+  m | q=m^2 |  V=q^2+q+1 |      v1=m^2-m+1 |  nY | Lin(s) |  BT(s) |   Nodes | Sols | 01311
+-----------------------------------------------------------------------------------------------
+  5 |    25 |        651 |             3*7 |   3 |  0.000 |  0.000 |       6 |    2 |     0
+  7 |    49 |      2,451 |              43 |   7 |  0.000 |  0.000 |       8 |    1 |     0
+  9 |    81 |      6,643 |              73 |  12 |  0.000 |  0.001 |      13 |    1 |     0
+ 11 |   121 |     14,763 |            3*37 |  18 |  0.002 |  0.005 |      31 |    2 |     0
+ 13 |   169 |     28,731 |             157 |  26 |  0.001 |  0.006 |      27 |    1 |     0
+ 16 |   256 |     65,793 |             241 |  40 |  0.002 |  0.015 |      41 |    1 |     0
+ 17 |   289 |     83,811 |          3*7*13 |  45 |  0.007 |  0.076 |     158 |    4 |     0
+ 19 |   361 |    130,683 |             7^3 |  57 |  0.012 |  0.037 |      58 |    1 |     0
+ 23 |   529 |    280,371 |          3*13^2 |  84 |  0.042 |  0.153 |     143 |    2 |     0
+ 25 |   625 |    391,251 |             601 | 100 |  0.039 |  0.112 |     101 |    1 |     0
+ 27 |   729 |    532,171 |           19*37 | 117 |  0.088 |  0.365 |     234 |    2 |     0
+ 29 |   841 |    708,123 |           3*271 | 135 |  0.106 |  0.457 |     226 |    2 |     0
+ 31 |   961 |    924,483 |          7^2*19 | 155 |  0.263 |  0.768 |     332 |    2 |     0
+ 32 |  1024 |  1,049,601 |           3*331 | 165 |  0.197 |  0.815 |     276 |    2 |     0
+ 37 |  1369 |  1,875,531 |           31*43 | 222 |  0.602 |  1.842 |     533 |    2 |     0

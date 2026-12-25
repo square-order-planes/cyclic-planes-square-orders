@@ -1,0 +1,85 @@
+==================================================================================
+blas_rank_solver | m=361 (19^2) | v1=129961 | v2=130683 | nY0=10830 nd0=10951 | seed=0 | D0_hash=78be0c3459d7110b | od=0.02s
+  prim_poly(deg 6): [14,12,16,3,7,11,1]
+  p=13 | exact BLAS mode=float32-sgemm (H=6, K_chunk=8192, max_sum=2.949e+05 < 2^23)
+  F_p-rational blocks: g=2 / r0=2 (p|r0=0, r0|(p-1)=1)
+    blk  1/2 lam=10       [ SINGER-SQ] (10830x10830): rk=10829 co=1 OK (ALL ROWS VERIFIED) | bld=1.65s elm=28.05s
+    [CERT SAVED] certs/cert_m361_p13_A.bin (rank=10829, nfree=1, kernel_hash=7f6ca0c063331495)
+==================================================================================
+blas_rank_solver | m=361 (19^2) | v1=129961 | v2=130683 | nY0=10830 nd0=10951 | seed=0 | D0_hash=78be0c3459d7110b | od=0.02s
+  prim_poly(deg 6): [14,12,16,3,7,11,1]
+  p=769 | exact BLAS mode=float64-dgemm (H=384, K_chunk=8192, max_sum=1.208e+09 < 2^52)
+  F_p-rational blocks: g=2 / r0=2 (p|r0=0, r0|(p-1)=1)
+    blk  1/2 lam=361      [ SINGER-SQ] (10830x10830): rk=10829 co=1 OK (ALL ROWS VERIFIED) | bld=2.15s elm=40.37s
+    [CERT SAVED] certs/cert_m361_p769_A.bin (rank=10829, nfree=1, kernel_hash=05ac5ce36f51fa24)
+==================================================================================
+blas_rank_solver | m=729 (3^6) | v1=530713 | v2=532171 | nY0=14742 nd0=14823 | seed=0 | D0_hash=26163343793081d2 | od=0.17s
+  prim_poly(deg 18): [2,0,2,2,1,1,2,1,2,1,0,0,2,2,1,1,1,1,1]
+  p=530713 | exact BLAS mode=float64-dgemm (H=265356, K_chunk=8192, max_sum=5.768e+14 < 2^52)
+  F_p-rational blocks: g=6 / r0=6 (p|r0=0, r0|(p-1)=1)
+    blk  1/6 lam=9        [ SINGER-SQ] (14742x14742): rk=14741 co=1 OK (ALL ROWS VERIFIED) | bld=17.56s elm=88.35s
+    [CERT SAVED] certs/cert_m729_p530713_A.bin (rank=14741, nfree=1, kernel_hash=fd5ea83878b22bbb)
+    blk  2/6 lam=6561     [NONSING-TL] (14823x14742): rk=14742 co=0 OK (ALL ROWS VERIFIED) | bld=16.98s elm=86.22s
+    blk  3/6 lam=6552     [NONSING-SQ] (14742x14742): rk=14742 co=0 OK (ALL ROWS VERIFIED) | bld=18.54s elm=83.98s
+    blk  4/6 lam=530704   [NONSING-TL] (14823x14742): rk=14742 co=0 OK (ALL ROWS VERIFIED) | bld=16.78s elm=84.07s
+=== [STAGE 1: Impl A completion for m=729(blk5,6), 625, 1024, 529] Sun Dec  6 05:29:19 AM UTC 2026 ===
+==================================================================================
+blas_rank_solver | m=729 (3^6) | v1=530713 | v2=532171 | nY0=14742 nd0=14823 | seed=0 | D0_hash=26163343793081d2 | od=0.18s
+  prim_poly(deg 18): [2,0,2,2,1,1,2,1,2,1,0,0,2,2,1,1,1,1,1]
+  p=530713 | exact BLAS mode=float64-dgemm (H=265356, K_chunk=8192, max_sum=5.768e+14 < 2^52)
+  F_p-rational blocks: g=6 / r0=6 (p|r0=0, r0|(p-1)=1)
+    blk  5/6 lam=524152   [NONSING-SQ] (14742x14742): rk=14742 co=0 OK (ALL ROWS VERIFIED) | bld=17.53s elm=83.41s
+==================================================================================
+blas_rank_solver | m=729 (3^6) | v1=530713 | v2=532171 | nY0=14742 nd0=14823 | seed=0 | D0_hash=26163343793081d2 | od=0.16s
+  prim_poly(deg 18): [2,0,2,2,1,1,2,1,2,1,0,0,2,2,1,1,1,1,1]
+  p=530713 | exact BLAS mode=float64-dgemm (H=265356, K_chunk=8192, max_sum=5.768e+14 < 2^52)
+  F_p-rational blocks: g=6 / r0=6 (p|r0=0, r0|(p-1)=1)
+    blk  6/6 lam=524161   [NONSING-TL] (14823x14742): rk=14742 co=0 OK (ALL ROWS VERIFIED) | bld=16.89s elm=84.02s
+==================================================================================
+blas_rank_solver | m=625 (5^4) | v1=390001 | v2=391251 | nY0=16250 nd0=16359 | seed=0 | D0_hash=20572f334331fcc0 | od=0.10s
+  prim_poly(deg 12): [2,4,4,0,2,1,2,4,4,0,3,2,1]
+  p=390001 | exact BLAS mode=float64-dgemm (H=195000, K_chunk=8192, max_sum=3.115e+14 < 2^52)
+  F_p-rational blocks: g=4 / r0=4 (p|r0=0, r0|(p-1)=1)
+    blk  1/4 lam=25       [ SINGER-SQ] (16250x16250): rk=16249 co=1 OK (ALL ROWS VERIFIED) | bld=14.23s elm=106.97s
+    [CERT SAVED] certs/cert_m625_p390001_A.bin (rank=16249, nfree=1, kernel_hash=fac5800c1d58bb49)
+    blk  2/4 lam=389377   [NONSING-TL] (16359x16250): rk=16250 co=0 OK (ALL ROWS VERIFIED) | bld=14.30s elm=108.54s
+    blk  3/4 lam=389976   [NONSING-SQ] (16250x16250): rk=16250 co=0 OK (ALL ROWS VERIFIED) | bld=14.15s elm=105.65s
+    blk  4/4 lam=624      [NONSING-TL] (16359x16250): rk=16250 co=0 OK (ALL ROWS VERIFIED) | bld=14.13s elm=109.30s
+==================================================================================
+blas_rank_solver | m=1024 (2^10) | v1=1047553 | v2=1049601 | nY0=17460 nd0=17530 | seed=0 | D0_hash=9a1d6fc2017938df | od=0.38s
+  prim_poly(deg 30): [1,0,0,0,1,1,1,1,0,0,1,1,0,1,0,0,0,0,0,0,0,1,0,1,0,0,1,0,1,0,1]
+  p=13 | exact BLAS mode=float32-sgemm (H=6, K_chunk=8192, max_sum=2.949e+05 < 2^23)
+  F_p-rational blocks: g=2 / r0=10 (p|r0=0, r0|(p-1)=0)
+    blk  1/2 lam=4        [ SINGER-SQ] (17460x17460): rk=17459 co=1 OK (ALL ROWS VERIFIED) | bld=40.93s elm=88.89s
+    [CERT SAVED] certs/cert_m1024_p13_A.bin (rank=17459, nfree=1, kernel_hash=674d66f321a9160a)
+==================================================================================
+blas_rank_solver | m=1024 (2^10) | v1=1047553 | v2=1049601 | nY0=17460 nd0=17530 | seed=0 | D0_hash=9a1d6fc2017938df | od=0.38s
+  prim_poly(deg 30): [1,0,0,0,1,1,1,1,0,0,1,1,0,1,0,0,0,0,0,0,0,1,0,1,0,0,1,0,1,0,1]
+  p=61 | exact BLAS mode=float32-sgemm (H=30, K_chunk=8192, max_sum=7.373e+06 < 2^23)
+  F_p-rational blocks: g=10 / r0=10 (p|r0=0, r0|(p-1)=1)
+    blk  1/10 lam=4        [ SINGER-SQ] (17460x17459): rk=17458 co=1 OK (ALL ROWS VERIFIED) | bld=40.60s elm=94.57s
+    [CERT SAVED] certs/cert_m1024_p61_A.bin (rank=17458, nfree=1, kernel_hash=f6608573d148d9a5)
+==================================================================================
+blas_rank_solver | m=1024 (2^10) | v1=1047553 | v2=1049601 | nY0=17460 nd0=17530 | seed=0 | D0_hash=9a1d6fc2017938df | od=0.37s
+  prim_poly(deg 30): [1,0,0,0,1,1,1,1,0,0,1,1,0,1,0,0,0,0,0,0,0,1,0,1,0,0,1,0,1,0,1]
+  p=1321 | exact BLAS mode=float64-dgemm (H=660, K_chunk=8192, max_sum=3.568e+09 < 2^52)
+  F_p-rational blocks: g=10 / r0=10 (p|r0=0, r0|(p-1)=1)
+    blk  1/10 lam=4        [ SINGER-SQ] (17460x17459): rk=17458 co=1 OK (ALL ROWS VERIFIED) | bld=44.78s elm=143.50s
+    [CERT SAVED] certs/cert_m1024_p1321_A.bin (rank=17458, nfree=1, kernel_hash=d25f83cc82ec35c9)
+==================================================================================
+blas_rank_solver | m=529 (23^2) | v1=279313 | v2=280371 | nY0=23276 nd0=23453 | seed=0 | D0_hash=441dbe15494b8254 | od=0.05s
+  prim_poly(deg 6): [19,8,4,12,13,13,1]
+  p=37 | exact BLAS mode=float32-sgemm (H=18, K_chunk=8192, max_sum=2.654e+06 < 2^23)
+  F_p-rational blocks: g=2 / r0=2 (p|r0=0, r0|(p-1)=1)
+    blk  1/2 lam=11       [ SINGER-SQ] (23276x23276): rk=23275 co=1 OK (ALL ROWS VERIFIED) | bld=8.35s elm=203.77s
+    [CERT SAVED] certs/cert_m529_p37_A.bin (rank=23275, nfree=1, kernel_hash=ffe5cfd398050a66)
+    blk  2/2 lam=26       [NONSING-TL] (23453x23276): rk=23276 co=0 OK (ALL ROWS VERIFIED) | bld=16.55s elm=200.17s
+==================================================================================
+blas_rank_solver | m=529 (23^2) | v1=279313 | v2=280371 | nY0=23276 nd0=23453 | seed=0 | D0_hash=441dbe15494b8254 | od=0.05s
+  prim_poly(deg 6): [19,8,4,12,13,13,1]
+  p=7549 | exact BLAS mode=float64-dgemm (H=3774, K_chunk=8192, max_sum=1.167e+11 < 2^52)
+  F_p-rational blocks: g=2 / r0=2 (p|r0=0, r0|(p-1)=1)
+    blk  1/2 lam=529      [ SINGER-SQ] (23276x23276): rk=23275 co=1 OK (ALL ROWS VERIFIED) | bld=11.07s elm=291.41s
+    [CERT SAVED] certs/cert_m529_p7549_A.bin (rank=23275, nfree=1, kernel_hash=5b01cfb26c31fde6)
+    blk  2/2 lam=7020     [NONSING-TL] (23453x23276): rk=23276 co=0 OK (ALL ROWS VERIFIED) | bld=18.75s elm=297.68s
+=== [STAGE 1 DONE] Sun Dec  6 06:07:26 AM UTC 2026 ===
